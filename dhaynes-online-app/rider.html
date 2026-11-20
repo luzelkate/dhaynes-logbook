@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="rider.webmanifest"><meta name="theme-color" content="#1450b8"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Dhayne's Rider</title>
+<style>
+:root{--bg:#eef5ff;--card:#fff;--ink:#0d2247;--mute:#5d7196;--line:#d5e4fb;--blue:#1e6fe8;--deep:#0a2a63;--red:#d6455a;--green:#12996f}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1730;--card:#11264a;--ink:#e6efff;--mute:#8fa6cf;--line:#1d3763;--blue:#5b9bff;--red:#ff8597;--green:#4fd9ae}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.hero{background:linear-gradient(160deg,var(--deep),#1450b8 60%,var(--blue));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 24px;text-align:center}
+.hero h1{margin:0;font:600 24px ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+main{max-width:560px;margin:-12px auto 0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.p{background:var(--card);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 6px 20px rgba(30,111,232,.12)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+button{font:inherit;border:0;border-radius:12px;padding:12px;width:100%;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),#1450b8);margin-top:6px}
+button.g{background:var(--card);color:var(--blue);border:1.5px solid var(--line)}button.sos{background:var(--red)}button:disabled{opacity:.5}
+.m{color:var(--mute);font-size:13px}.tag{font-size:12px;padding:2px 10px;border-radius:99px;border:1.5px solid var(--blue);color:var(--blue)}a{color:var(--blue)}.bad{color:var(--red)}.ok{color:var(--green);font-weight:700}
+</style></head><body>
+<header class="hero"><h1>Dhayne's Rider</h1></header>
+<main><div id="app"><div class="p">Loading...</div></div></main>
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var F=window.FB,db,au,U=null,R=null,OR=[],unsub=null,V="login",MSG="",SM="",ready=false;
+var FLOW={refill:["Pending Pickup","Picked Up","Refilling","Out for Delivery","Delivered","Completed"],gallon:["Pending","Preparing","Out for Delivery","Delivered","Completed"],bottled:["Pending","Preparing","Out for Delivery","Delivered","Completed"]},OK=["Picked Up","Out for Delivery","Delivered"];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function peso(n){return "₱"+Number(n).toLocaleString("en-PH")}
+function P(x){return '<div class="p">'+x+'</div>'}
+function err(e){var c=(e&&e.code)||"";return /invalid|wrong|user-not/.test(c)?"Wrong email or password.":/already/.test(c)?"This email already has an account. Log in instead.":/weak/.test(c)?"Password must be at least 6 characters.":/too-many/.test(c)?"Too many tries. Please wait.":"Something went wrong. Try again."}
+function card(o){var fl=FLOW[o.type]||FLOW.gallon,nx=fl[fl.indexOf(o.status)+1],can=OK.indexOf(nx)>=0;
+return P('<div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(o.orderNo)+'</b><span class="tag">'+esc(o.status)+'</span></div><div class="m">'+esc(o.schedDate)+' '+esc(o.slot)+'</div><div style="margin-top:6px"><b>'+esc(o.cname)+'</b> · <a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a></div><div>'+esc(o.address)+' <span class="m">('+esc(o.landmark)+')</span></div>'+
+(o.lat!=null?'<a href="https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lng+'" target="_blank" rel="noopener">Navigate in Google Maps</a>':'')+'<div style="margin-top:6px">'+(o.items||[]).map(function(x){return x.q+" × "+esc(x.n)}).join(", ")+'</div>'+(o.notes&&o.notes.length||o.special?'<div class="m">Notes: '+esc((o.notes||[]).concat(o.special?[o.special]:[]).join(", "))+'</div>':'')+
+'<div style="margin-top:6px"><b>'+(o.paid?'<span class="ok">Paid</span>':'Collect '+peso(o.total)+' (COD)')+'</b></div>'+(can?'<button data-st="'+o.id+'|'+esc(nx)+'">Mark: '+esc(nx)+'</button>':(o.status==="Delivered"||o.status==="Completed"?'<div class="m ok">Done</div>':'<div class="m">Waiting for the station.</div>')))}
+function draw(){var a=$("app");if(!ready){a.innerHTML=P('<h2>Not set up yet</h2><div class="m">Ask the owner.</div>');return}
+if(!U){var t=V==="register"?"Create account":"Log in";a.innerHTML=P('<h2>'+t+'</h2><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ characters)"><button id="au">'+t+'</button><div class="m" style="margin:8px 0">'+MSG+'</div><button class="g" data-v="'+(V==="register"?"login":"register")+'">'+(V==="register"?"Back to log in":"New rider? Create account")+'</button>');return}
+if(!R){a.innerHTML=P('<h2>Not a rider yet</h2><div class="m">'+esc(U.email)+' is not set up as a rider. Ask the owner to add this email in the Riders tab, then reload.</div><button class="g" id="lo">Log out</button>');return}
+var act=OR.filter(function(o){return o.status!=="Completed"&&o.status!=="Cancelled"}),dn=OR.filter(function(o){return o.status==="Completed"||o.status==="Cancelled"}).slice(0,5);
+a.innerHTML=P('<div style="display:flex;justify-content:space-between;align-items:center"><div><b>'+esc(R.name)+'</b><div class="m">'+esc(U.email)+'</div></div><button class="g" id="lo" style="width:auto;margin:0">Log out</button></div>')+
+P('<b>Emergency</b><textarea id="sm" rows="2" placeholder="Short message (optional)">'+esc(SM)+'</textarea><button class="sos" id="sos">SOS - send my location to the owner</button><div class="m" id="sosm" style="margin-top:6px"></div>')+
+(act.length?act.map(card).join(""):P('<div class="m">No deliveries assigned to you right now.</div>'))+(dn.length?'<div class="m" style="margin:14px 4px 0">Recently finished</div>'+dn.map(card).join(""):"")}
+document.addEventListener("input",function(e){if(e.target.id==="sm")SM=e.target.value});
+document.addEventListener("click",function(e){var t=e.target,d=t.dataset||{},i=t.id;
+if(d.v){V=d.v;MSG="";draw();return}
+if(i==="au"){var em=$("em").value.trim(),pw=$("pw").value;if(!em)return;MSG="";(V==="register"?au.createUserWithEmailAndPassword(em,pw):au.signInWithEmailAndPassword(em,pw)).catch(function(x){MSG=err(x);draw()});return}
+if(i==="lo"){au.signOut();return}
+if(d.st){var q=d.st.split("|");db.collection("orders").doc(q[0]).update({status:q[1]}).catch(function(){alert("Could not update. Check your internet.")});return}
+if(i==="sos"){var m=$("sosm");t.disabled=true;m.textContent="Sending...";var send=function(lat,lng){db.collection("sos").add({uid:U.uid,email:U.email,name:R.name,msg:SM.trim().slice(0,200)||"Emergency",lat:lat,lng:lng,resolved:false,ts:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){m.innerHTML='<span class="ok">SOS sent. The owner has been alerted. Call them too if you can.</span>';t.disabled=false}).catch(function(){m.innerHTML='<span class="bad">Could not send. Call the owner now.</span>';t.disabled=false})};
+if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){send(p.coords.latitude,p.coords.longitude)},function(){send(null,null)},{enableHighAccuracy:true,timeout:8000});else send(null,null)}});
+function start(){if(!F||!window.firebase||String(F.apiKey||"").indexOf("PASTE")===0){draw();return}
+try{firebase.initializeApp(F);db=firebase.firestore();au=firebase.auth();ready=true;
+au.onAuthStateChanged(function(u){U=u;R=null;OR=[];if(unsub){unsub();unsub=null}if(!u){draw();return}
+db.collection("riders").doc(u.email.toLowerCase()).get().then(function(d){R=d.exists?d.data():null;if(R)unsub=db.collection("orders").where("rider","==",u.email.toLowerCase()).onSnapshot(function(s){OR=s.docs.map(function(x){var o=x.data();o.id=x.id;return o}).sort(function(a,b){return(a.schedDate+a.slot)<(b.schedDate+b.slot)?-1:1});draw()},function(){});draw()}).catch(function(){draw()})})}
+catch(e){$("app").innerHTML=P("Could not start. Please reload.")}}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
+start();
+</script></body></html>
