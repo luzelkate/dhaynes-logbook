@@ -1,210 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1450b8"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Dhayne's Water Refilling Station</title>
 <style>
-:root{--bg:#eef5ff;--card:#fff;--ink:#0d2247;--mute:#5d7196;--line:#d5e4fb;--blue:#1e6fe8;--deep:#0a2a63;--aqua:#35c4e6;--red:#d6455a;--green:#12996f;--shadow:0 6px 20px rgba(30,111,232,.12);box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1730;--card:#11264a;--ink:#e6efff;--mute:#8fa6cf;--line:#1d3763;--blue:#5b9bff;--deep:#06122b;--aqua:#46d0ef;--red:#ff8597;--green:#4fd9ae;--shadow:0 6px 20px rgba(0,0,0,.35)}}
-:root[data-theme="dark"]{--bg:#0a1730;--card:#11264a;--ink:#e6efff;--mute:#8fa6cf;--line:#1d3763;--blue:#5b9bff;--deep:#06122b;--aqua:#46d0ef;--red:#ff8597;--green:#4fd9ae;--shadow:0 6px 20px rgba(0,0,0,.35)}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
-.hero{background:linear-gradient(160deg,var(--deep) 0%,#1450b8 60%,var(--blue) 100%);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 0;position:relative}
-.hero .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between;padding-bottom:22px}
-.brand{display:flex;align-items:center;gap:10px}
-.sub{font-size:12.5px;font-weight:600;opacity:.88;margin-top:-3px}
-.brand svg{width:34px;height:34px;flex:none}
-h1{font:600 26px ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;margin:0;letter-spacing:.2px}
-#date{width:150px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;color-scheme:dark;border-radius:99px;padding:7px 12px;font-weight:600}
-.wave{display:block;width:100%;height:22px;margin-bottom:-1px}
-.wave path{fill:var(--bg)}
-main{max-width:560px;margin:0 auto;padding:6px 16px 110px}
-input,select,button{font:inherit;color:var(--ink)}
-select,input{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;width:100%}
-input:focus,select:focus{border-color:var(--aqua);outline:3px solid rgba(53,196,230,.3)}
-button{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:600}
-button:focus-visible{outline:3px solid var(--aqua);outline-offset:1px}
-button.pri{background:linear-gradient(135deg,var(--blue),#1450b8);color:#fff;border:0;font-weight:700;box-shadow:0 4px 12px rgba(30,111,232,.35)}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;max-width:560px;margin:0 auto;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:var(--card);border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(30,111,232,.14)}
-.tabs button{border:0;background:none;padding:8px 0;font-size:13px;color:var(--mute);border-radius:12px}
-.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
-.panel{background:var(--card);border-radius:18px;padding:14px 16px;margin:14px 0;box-shadow:var(--shadow)}
-.row{display:flex;gap:8px;margin-bottom:10px}
-.row>*{flex:1}.row .sm{flex:0 0 84px}
-.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.item .n{flex:1;min-width:0}.item .n small{display:block;color:var(--mute)}
-.q{font:600 18px ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;min-width:34px;text-align:right;color:var(--blue)}
-.void{text-decoration:line-through;opacity:.5}
-.tag{font-size:12px;padding:1px 10px;border-radius:99px;border:1.5px solid}
-.pd{color:var(--green);border-color:var(--green)}.ut{color:var(--red);border-color:var(--red)}
-.sum{width:100%;border-collapse:collapse}
-.sum td{padding:6px 0}.sum td:last-child{text-align:right;font-weight:700}
-.sum tr.t td{border-top:2px dashed var(--line);font:600 28px ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;padding-top:12px}
-.neg{color:var(--red)}.pos{color:var(--green)}
-.aud{font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.aud time{color:var(--mute);display:block;font-size:12px}
-.chip{padding:6px 14px;border-radius:99px;font-weight:700}
-.empty{color:var(--mute);padding:8px 0}
-.note{font-size:13px;color:var(--mute)}
-@media (max-width:380px){.tabs button{font-size:11px}h1{font-size:22px}#date{width:128px}}
+:root{--bg:#eef5ff;--card:#fff;--ink:#0d2247;--mute:#5d7196;--line:#d5e4fb;--blue:#1e6fe8;--deep:#0a2a63;--red:#d6455a;--green:#12996f;--sh:0 6px 20px rgba(30,111,232,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1730;--card:#11264a;--ink:#e6efff;--mute:#8fa6cf;--line:#1d3763;--blue:#5b9bff;--red:#ff8597;--green:#4fd9ae;--sh:0 6px 20px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.hero{background:linear-gradient(160deg,var(--deep),#1450b8 60%,var(--blue));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 28px;text-align:center}
+.hero h1{margin:0;font:600 26px ui-rounded,"Trebuchet MS",system-ui,sans-serif}.hero div{opacity:.9;font-size:14px}
+main{max-width:560px;margin:-14px auto 0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 96px)}
+.p{background:var(--card);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--sh)}
+h2{margin:0 0 10px;font-size:18px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+input[type=checkbox]{width:20px;height:20px;margin:0}.ck{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.r{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.r:last-child{border:0}.r b{flex:1}.r input{width:78px;margin:0;text-align:center}
+button{font:inherit;border:0;border-radius:12px;padding:12px;width:100%;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),#1450b8);margin-top:6px}
+button.g{background:var(--card);color:var(--blue);border:1.5px solid var(--line)}button:disabled{opacity:.5}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{margin:0;padding:9px 4px;font-size:14px;background:var(--card);color:var(--mute);border:1.5px solid var(--line)}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;max-width:560px;margin:0 auto;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:var(--card);border-top:1px solid var(--line);border-radius:20px 20px 0 0}
+.nav button{margin:0;background:none;color:var(--mute);box-shadow:none;padding:10px 0}.nav button.on{background:var(--blue);color:#fff}
+.tag{font-size:12px;padding:2px 10px;border-radius:99px;border:1.5px solid var(--blue);color:var(--blue)}
+.m{color:var(--mute);font-size:13px}.ok{color:var(--green);font-weight:700}.bad{color:var(--red)}.t{display:flex;justify-content:space-between;padding:2px 0}.t.big{font-size:20px;font-weight:700;border-top:2px dashed var(--line);margin-top:6px;padding-top:8px}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+a{color:var(--blue)}
+</style><style id="v2">
+#menu{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:22px;line-height:1;padding:0;margin:0;position:relative;cursor:pointer;flex:0 0 auto;box-shadow:none;width:44px}
+#menu .bd{position:absolute;top:-6px;right:-6px;background:#ff4d6d;color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 6px;line-height:1.4}
+#menu .bd:empty{display:none}
+#ov{position:fixed;inset:0;background:rgba(5,20,50,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+body.open #ov{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:300px;max-width:86vw;background:var(--card);color:var(--ink);z-index:50;transform:translateX(-106%);transition:transform .25s ease;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 24px);box-shadow:none;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+body.open #drawer{transform:none;visibility:visible;box-shadow:10px 0 36px rgba(0,0,0,.28);transition:transform .25s ease}
+.dm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:12px 14px;border-radius:14px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;margin:2px 0;box-shadow:none}
+.dm[aria-selected=true]{background:var(--blue);color:#fff}
+.dm .ic{width:26px;text-align:center;font-size:19px}.dm .lb{flex:1}
+.dm .cnt{font-size:12px;background:#ff4d6d;color:#fff;border-radius:99px;padding:1px 9px}
+.dm .lk{font-size:13px;opacity:.7}
+.dh{font-size:11px;letter-spacing:.09em;color:var(--mute);padding:16px 14px 4px;font-weight:700}
+.df{margin-top:18px;padding:14px;border-top:1px solid var(--line)}
+.pt{margin:8px 2px 2px;font:600 24px ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)!important}
+.panel,.p{border:1px solid var(--line);border-radius:20px}
+input,select,textarea{font-size:16px}
+body.lock{overflow:hidden}
+@media (min-width:900px){body.adm{padding-left:300px}body.adm #drawer{transform:none;box-shadow:none;border-right:1px solid var(--line)}body.adm #menu,body.adm #ov,body.adm #mclose{display:none!important}}
 </style>
-</head>
-<body>
-<header class="hero"><div class="in"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="#fff"/><path d="M11 20a5 5 0 0 0 5 5" stroke="#35c4e6" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><h1>Dhayne's</h1><div class="sub">Water Refilling Station</div></div></div><input type="date" id="date" aria-label="Date"></div>
-<svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11C50 0 100 22 160 11S280 0 340 11 400 14 400 11V22H0Z"/></svg></header>
-<main><div id="view"></div></main>
-<nav class="tabs" role="tablist" id="tabs"></nav>
+<style>.hero{position:relative}#menu{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px)}body:not(.in) #menu{display:none}main{margin-top:-14px}</style></head><body>
+<header class="hero"><button id="menu" aria-label="Open menu">☰<span class="bd" id="mbd"></span></button><h1>Dhayne's</h1><div>Water Refilling Station</div></header>
+<div id="ov"></div><aside id="drawer" aria-label="Menu"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px 6px"><b style="font:600 20px ui-rounded,system-ui,sans-serif">Menu</b><button id="mclose" aria-label="Close menu" style="width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;margin:0;background:none;border:0;color:var(--mute);box-shadow:none">✕</button></div><div id="dmenu"></div></aside>
+<main><div id="app"><div class="p">Loading...</div></div></main>
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-var TABS=[["refill","Refill"],["deliver","Deliver"],["gastos","Expenses"],["sahod","Salary"],["buod","Summary"],["audit","Audit"]];
-var LBL={refill:"Refill",deliver:"Deliver",gastos:"Expenses",sahod:"Salary"};
-var S={settings:{price:30},entries:[],audit:[]},tab="deliver",KEY="refill-logbook-v1";
-function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}S.settings=S.settings||{price:30};if(!S.settings.tiers)S.settings.tiers=[30,35,45];if(!S.settings.sizes)S.settings.sizes=[{n:"7L pababa",p:10},{n:"8-10L",p:15},{n:"25L",p:30,a:[35,45]}];S.settings.sizes.forEach(function(x){if(x.n==="25L"&&!x.a)x.a=[35,45]});if(!S.cust)S.cust={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var F=window.FB,db,au,U=null,cat=null,mine=[],unsub=null,unsub2=null,LOY={points:0,earned:0,redeemed:0},FBO=null,SHOWMAP=false,RW={d10:{pts:100,t:"d10",label:"₱10 discount"},fd:{pts:300,t:"fd",label:"Free delivery"},fr:{pts:500,t:"fr",label:"Free refill"}},tab="order",type="refill",V="login",MSG="",ready=false,K="dhayne-cust",C={};
+var FM={rw:"",q:{},dt:"",sl:"8AM-10AM",gate:false,call:false,ad:"",lm:"",sp:"",lat:null,lng:null,cn:"",cp:""};
+var SLOTS=["8AM-10AM","10AM-12PM","1PM-3PM","3PM-5PM"],TN={refill:"Refill",gallon:"New gallon",bottled:"Bottled water"};
+var FLOW={refill:["Pending Pickup","Picked Up","Refilling","Out for Delivery","Delivered","Completed"],gallon:["Pending","Preparing","Out for Delivery","Delivered","Completed"],bottled:["Pending","Preparing","Out for Delivery","Delivered","Completed"]};
+try{C=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+FM.cn=C.cn||"";FM.cp=C.cp||"";FM.ad=C.ad||"";FM.lm=C.lm||"";FM.lat=C.lat||null;FM.lng=C.lng||null;
+function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function peso(n){return "₱"+Number(n).toLocaleString("en-PH")}
-function pr(e){return e.price||S.settings.price}
-function ut(){var l=S.entries.filter(function(e){return (e.type==="deliver"||e.type==="refill")&&!e.void&&!e.paid}).sort(function(a,b){return a.date<b.date?-1:1});var tot=l.reduce(function(a,e){return a+e.qty*pr(e)},0);return '<div class="panel"><b>All unpaid orders: '+peso(tot)+'</b>'+(l.length?l.map(function(e){return '<div class="item"><div class="n">'+esc(e.name||"Walk-in")+'<small>'+e.date+' · '+sz(e)+' · '+e.qty+' pc × ₱'+pr(e)+' = '+peso(e.qty*pr(e))+'</small></div><button class="pri" data-paid="'+e.id+'">Mark paid</button></div>'}).join(""):'<div class="empty">No unpaid orders.</div>')+'<div class="note">Tap "Mark paid" on the day the customer pays. The payment counts toward cash for that day.</div></div>'}
-var pend=null,XT="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-function xname(){return "Dhayne-Backup-"+today()+".xlsx"}
-function xesc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function xun(s){return String(s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&")}
-function xsheet(rows,widths){var x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
-if(widths)x+='<cols>'+widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join("")+'</cols>';
-x+='<sheetData>'+rows.map(function(r,ri){return '<row r="'+(ri+1)+'">'+r.map(function(c,ci){if(c==null||c==="")return "";var s=0,v=c;if(typeof c==="object"){s=c.s;v=c.v}var ref=String.fromCharCode(65+ci)+(ri+1);return typeof v==="number"?'<c r="'+ref+'" s="'+s+'"><v>'+v+'</v></c>':'<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(v)+'</t></is></c>'}).join("")+'</row>'}).join("")+'</sheetData></worksheet>';return x}
-var CT=null;
-function crc(b){if(!CT){CT=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CT[n]=c>>>0}}var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
-function zip(files){var enc=new TextEncoder(),parts=[],cd=[],off=0;
-files.forEach(function(f){var nm=enc.encode(f[0]),d=enc.encode(f[1]),cr=crc(d);
-var lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);lh.setUint32(14,cr,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nm.length,true);
-parts.push(new Uint8Array(lh.buffer),nm,d);
-var ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,cr,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
-cd.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+d.length});
-var cs=0;cd.forEach(function(x){cs+=x.length});
-var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
-return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:XT})}
-function xbook(){
-var H=function(a){return a.map(function(t){return{v:t,s:1}})},M=function(n){return{v:n,s:2}},yn=function(b){return b?"Yes":""},sa=function(e){return e.qty*pr(e)},isS=function(e){return e.type==="deliver"||e.type==="refill"};
-var ents=S.entries.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts});
-var dates=[];ents.forEach(function(e){if(dates.indexOf(e.date)<0)dates.push(e.date)});
-var sm=[[{v:"Dhayne's Water Refilling Station - Backup",s:3}],["Saved on: "+new Date().toLocaleString("en-PH")],["One row per day. Profit = Sales - Expenses - Salary. Voided entries are not counted."],["Keep the last sheet (DATA). It is used to restore your records."],[],H(["Date","Delivered (pcs)","Refilled (pcs)","Sales","Cash collected","Still unpaid","Expenses","Salary","Profit"])],T=[0,0,0,0,0,0,0,0];
-dates.forEach(function(d){var L=function(t){return ents.filter(function(e){return e.date===d&&e.type===t&&!e.void})},dl=L("deliver"),rf=L("refill"),dq=0,rq=0,s=0,un=0,co=0,ex=0,sl=0;
-dl.forEach(function(e){dq+=e.qty});rf.forEach(function(e){rq+=e.qty});dl.concat(rf).forEach(function(e){s+=sa(e);if(!e.paid)un+=sa(e)});
-ents.forEach(function(e){if(isS(e)&&!e.void&&e.paid&&(e.paidDate||e.date)===d)co+=sa(e)});
-L("gastos").forEach(function(e){ex+=e.amt});L("sahod").forEach(function(e){sl+=e.amt});sl+=ap(d).amt;
-var v=[dq,rq,s,co,un,ex,sl,s-ex-sl];v.forEach(function(x,i){T[i]+=x});
-sm.push([d,dq,rq,M(s),M(co),M(un),M(ex),M(sl),M(s-ex-sl)])});
-sm.push([{v:"TOTAL",s:3},T[0],T[1],M(T[2]),M(T[3]),M(T[4]),M(T[5]),M(T[6]),M(T[7])]);
-var sale=function(t,nm){var r=[H(["Date","Customer","Size","Qty","Price each","Total","Paid?","Date paid","Voided?"])];ents.forEach(function(e){if(e.type===t)r.push([e.date,e.name||nm,sz(e),e.qty,M(pr(e)),M(sa(e)),e.paid?"Paid":"Unpaid",e.paid?(e.paidDate||e.date):"",yn(e.void)])});return r};
-var cost=function(t,h){var r=[H(["Date",h,"Amount","Voided?"])];ents.forEach(function(e){if(e.type===t)r.push([e.date,e.name||"",M(e.amt),yn(e.void)])});return r};
-var up=[H(["Date","Type","Customer","Size","Qty","Amount owed"])],ot=0;ents.forEach(function(e){if(isS(e)&&!e.void&&!e.paid){ot+=sa(e);up.push([e.date,e.type==="refill"?"Refill":"Deliver",e.name||"Walk-in",sz(e),e.qty,M(sa(e))])}});up.push([{v:"TOTAL OWED",s:3},"","","","",M(ot)]);
-var au=[H(["Date and time","Action","Details"])];S.audit.forEach(function(a){au.push([new Date(a.ts).toLocaleString("en-PH"),a.action,a.desc])});
-var js=JSON.stringify(S),da=[["DHAYNE_BACKUP_V1"]],i=0;while(i<js.length){var j=Math.min(i+20000,js.length);if(j<js.length&&js.charCodeAt(j-1)>=0xD800&&js.charCodeAt(j-1)<0xDC00)j--;da.push([js.slice(i,j)]);i=j}
-var sh=[["Summary",sm,[14,16,16,14,16,14,14,14,14]],["Deliveries",sale("deliver",""),[13,24,14,8,12,12,10,13,10]],["Refills",sale("refill","Walk-in"),[13,24,14,8,12,12,10,13,10]],["Expenses",cost("gastos","What for"),[13,30,14,10]],["Salary",(function(r){dates.forEach(function(d){var a=ap(d);if(a.q)r.push([d,"Delivery boy (auto): "+a.q+" pcs × ₱"+a.rate,{v:a.amt,s:2},""])});return r})(cost("sahod","Who")),[13,30,14,10]],["Unpaid",up,[13,10,24,14,8,16]],["Audit Log",au,[22,18,70]],["DATA (do not edit)",da,[40]]];
-var ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',hd='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-var f=[["[Content_Types].xml",hd+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sh.map(function(x,k){return '<Override PartName="/xl/worksheets/sheet'+(k+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'}).join("")+'</Types>'],
-["_rels/.rels",hd+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-["xl/workbook.xml",hd+'<workbook '+ns+' xmlns:r="'+R+'"><sheets>'+sh.map(function(x,k){return '<sheet name="'+xesc(x[0])+'" sheetId="'+(k+1)+'" r:id="rId'+(k+1)+'"/>'}).join("")+'</sheets></workbook>'],
-["xl/_rels/workbook.xml.rels",hd+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sh.map(function(x,k){return '<Relationship Id="rId'+(k+1)+'" Type="'+R+'/worksheet" Target="worksheets/sheet'+(k+1)+'.xml"/>'}).join("")+'<Relationship Id="rId'+(sh.length+1)+'" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'],
-["xl/styles.xml",hd+'<styleSheet '+ns+'><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;₱&quot;#,##0.00"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="13"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1450B8"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']];
-sh.forEach(function(x,k){f.push(["xl/worksheets/sheet"+(k+1)+".xml",xsheet(x[1],x[2])])});
-return zip(f)}
-async function xread(buf){var u=new Uint8Array(buf),dv=new DataView(buf),i=u.length-22;while(i>=0&&dv.getUint32(i,true)!==0x06054b50)i--;if(i<0)throw 0;
-var n=dv.getUint16(i+10,true),p=dv.getUint32(i+16,true),files={},dec=new TextDecoder();
-for(var k=0;k<n;k++){var m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),nm=dec.decode(u.subarray(p+46,p+46+nl)),ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);files[nm]={m:m,d:u.subarray(ds,ds+cs)};p+=46+nl+el+cl}
-return async function(nm){var f=files[nm];if(!f)return "";var b=f.d;if(f.m===8)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());return dec.decode(b)}}
-async function xdata(get){var wb=await get("xl/workbook.xml"),rel=await get("xl/_rels/workbook.xml.rels"),path=null;
-(wb.match(/<sheet\b[^>]*>/g)||[]).forEach(function(t){var n=(t.match(/name="([^"]*)"/)||[])[1]||"",r=(t.match(/r:id="([^"]*)"/)||[])[1];if(n.indexOf("DATA")===0)(rel.match(/<Relationship\b[^>]*>/g)||[]).forEach(function(q){if((q.match(/\bId="([^"]*)"/)||[])[1]===r){var tg=(q.match(/Target="([^"]*)"/)||[])[1];path=tg.charAt(0)==="/"?tg.slice(1):"xl/"+tg}})});
-if(!path)throw 0;
-var sx=await get("xl/sharedStrings.xml"),ss=(sx.match(/<si\b[\s\S]*?<\/si>/g)||[]).map(function(si){return(si.match(/<t\b[^>]*>[\s\S]*?<\/t>/g)||[]).map(function(t){return t.replace(/<[^>]*>/g,"")}).join("")}),sh=await get(path),rows={};
-(sh.match(/<c\b[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g)||[]).forEach(function(c){var h=c.match(/^<c\b([^>]*?)\/?>/)[1],m=h.match(/\br="A(\d+)"/);if(!m)return;var t=(h.match(/\bt="(\w+)"/)||[])[1],v;if(t==="inlineStr")v=(c.match(/<t\b[^>]*>([\s\S]*?)<\/t>/)||[])[1];else{v=(c.match(/<v>([\s\S]*?)<\/v>/)||[])[1];if(t==="s")v=ss[+v]}if(v!=null)rows[+m[1]]=v});
-if(rows[1]!=="DHAYNE_BACKUP_V1")throw 0;
-var o=JSON.parse(xun(Object.keys(rows).map(Number).filter(function(k){return k>1}).sort(function(a,b){return a-b}).map(function(k){return rows[k]}).join("")));if(!o||!o.entries)throw 0;return o}
-function xdl(pre){var m=document.getElementById("bkmsg");try{var b=xbook(),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download=xname();document.body.appendChild(l);l.click();l.remove();S.settings.lastBackup=Date.now();save();m.textContent=pre+"Look for "+xname()+" in your Downloads or Files app, then send it to yourself (Messenger, email, or Google Drive)."}catch(e){m.textContent="Could not save the file. Please try again."}}
-function bkp(){var lb=S.settings.lastBackup?"Last backup: "+new Date(S.settings.lastBackup).toLocaleString("en-PH"):"No backup yet. Please make one today.";
-return '<div class="panel"><b>Backup (Excel file)</b><div class="note" style="margin:4px 0 10px">Your records are saved only on this phone. Save a backup every day, then send the file to yourself (Messenger, email, or Google Drive). You can open it in Excel to read everything.</div><div class="note"><b>'+lb+'</b></div><div class="row" style="margin-top:10px"><button class="pri" id="dl">Save backup to phone</button><button id="sh">Send backup</button></div><div id="bkmsg" class="note"></div></div>'+
-'<div class="panel"><b>Restore from backup</b><div class="note" style="margin:4px 0 10px">Use this if you changed phones or your records are gone. Step 1: choose your backup file (.xlsx). Step 2: tap Restore. This replaces what is on this phone now.</div><input type="file" id="bf" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><div id="bkmsg2" class="note" style="margin:8px 0"></div><button id="rs">Restore from backup</button></div>'}
-
-function sizeRow(chk){return '<div class="row"><select id="sz" aria-label="Size">'+S.settings.sizes.map(function(x){return '<option value="'+esc(x.n)+'"'+(x.n==="25L"?" selected":"")+'>'+esc(x.n)+' (₱'+x.p+')</option>'}).join("")+'</select>'+fld("pr","Price ₱","number","sm")+'</div><div class="row"><label style="display:flex;gap:8px;align-items:center;flex:1"><input type="checkbox" id="pd"'+(chk?' checked':'')+' style="width:20px;height:20px"> Already paid</label><button class="pri" id="go">Add</button></div>'}
-function ap(d){var a=S.settings.auto||{min:30,rate:10},q=0;S.entries.forEach(function(e){if(e.type==="deliver"&&!e.void&&e.date===d&&pr(e)>=a.min)q+=e.qty});return{q:q,amt:q*a.rate,rate:a.rate,min:a.min}}
-function autoRow(){var a=ap(day());return '<div class="item"><div class="n">Delivery boy (auto)<small>'+a.q+' pcs at ₱'+a.min+' and up × ₱'+a.rate+' = '+peso(a.amt)+'</small></div><span class="q">'+peso(a.amt)+'</span></div>'}
-function autoP(){var a=S.settings.auto||{min:30,rate:10};return '<div class="panel"><b>Delivery boy pay (automatic)</b><div class="note" style="margin:4px 0 10px">Every delivered piece priced at or above the amount below adds this pay to Salary automatically.</div><div class="row"><div><div class="note">Pay per piece (₱)</div><input id="arate" type="number" inputmode="numeric" value="'+a.rate+'"></div><div><div class="note">For prices from (₱)</div><input id="amin" type="number" inputmode="numeric" value="'+a.min+'"></div></div></div>'}
-function sz(e){return e.size||"25L"}
-function sp(n){var f=S.settings.sizes.filter(function(x){return x.n===n})[0];return f?f.p:S.settings.price}
-function fillPrice(){var s=document.getElementById("sz"),p=document.getElementById("pr"),n=document.getElementById("nm");if(!s||!p)return;p.value=S.cust[(n?n.value.trim().toLowerCase():"")+"|"+s.value]||sp(s.value)}
-function pb(r){var m={},c={};live("deliver").concat(live("refill")).forEach(function(e){var k=(e.type==="refill"?"Refill ":"Deliver ")+sz(e)+" × ₱"+pr(e);m[k]=(m[k]||0)+e.qty*pr(e);c[k]=(c[k]||0)+e.qty});return Object.keys(m).map(function(k){return r(c[k]+" pc · "+esc(k),peso(m[k]))}).join("")}
-function log(action,desc){S.audit.unshift({ts:Date.now(),action:action,desc:desc})}
-function day(){return document.getElementById("date").value}
-function list(type){return S.entries.filter(function(e){return e.date===day()&&e.type===type})}
-function live(type){return list(type).filter(function(e){return !e.void})}
-function sum(type,f){return live(type).reduce(function(a,e){return a+(f?f(e):e.qty||0)},0)}
-function add(type,o){o.id=Date.now()+Math.random();o.date=day();o.type=type;o.ts=Date.now();o.void=false;S.entries.push(o);
-log("Added",(LBL[type]||type)+": "+(o.name?o.name+" ":"")+(o.qty?o.qty+" pc ":"")+(o.size?o.size+" ":"")+(o.price?"@₱"+o.price+" ":"")+(o.amt?peso(o.amt):"")+" ("+o.date+")");save();render()}
-function find(id){return S.entries.filter(function(e){return e.id===id})[0]}
-function toggleVoid(id){var e=find(id);e.void=!e.void;log(e.void?"Voided":"Restored",(LBL[e.type]||e.type)+": "+(e.name||"")+" "+(e.qty||"")+" "+(e.amt||"")+" ("+e.date+")");save();render()}
-function togglePaid(id){var e=find(id);e.paid=!e.paid;e.paidDate=e.paid?today():null;log(e.paid?"Marked paid":"Back to unpaid",(e.name||"Walk-in")+" "+e.qty+" pc × ₱"+pr(e)+" (order: "+e.date+(e.paid?", paid on: "+e.paidDate:"")+")");save();render()}
-function fld(id,ph,type,cls){return '<input id="'+id+'" placeholder="'+ph+'" '+(type?'type="'+type+'" inputmode="numeric" min="0"':'')+' class="'+(cls||"")+'" aria-label="'+ph+'">'}
-function val(id){var e=document.getElementById(id);return e?e.value.trim():""}
-function items(type,fn){var l=list(type);if(!l.length)return '<div class="empty">Nothing logged for this date.</div>';
-return l.map(function(e){return '<div class="item"><div class="n '+(e.void?"void":"")+'">'+fn(e)+'</div>'+
-'<button data-void="'+e.id+'" aria-label="'+(e.void?"Restore":"Void")+'">'+(e.void?"Restore":"Void")+'</button></div>'}).join("")}
-function render(){
-var tb=document.getElementById("tabs");
-tb.innerHTML=TABS.map(function(t){return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>'}).join("");
-var h="";
-if(tab==="refill"){
-h='<div class="panel"><div class="row">'+fld("nm","Customer (optional)")+fld("q","Qty","number","sm")+'</div>'+sizeRow(true)+'<div class="note">Refill = containers brought in and refilled at the station.</div></div><div class="panel">'+
-items("refill",function(e){return esc(e.name||"Walk-in")+' <button class="tag '+(e.paid?"pd":"ut")+'" data-paid="'+e.id+'" style="background:none">'+(e.paid?"paid":"unpaid")+'</button><small>'+esc(sz(e))+' · '+peso(pr(e))+' × '+e.qty+' = '+peso(e.qty*pr(e))+'</small>'})+
-'<div class="item"><div class="n"><b>Total refill</b><small>'+peso(sum("refill",function(e){return e.qty*pr(e)}))+'</small></div><span class="q">'+sum("refill")+'</span></div></div>'}
-if(tab==="deliver"){
-h='<div class="panel"><div class="row">'+fld("nm","Customer / store name")+fld("q","Qty","number","sm")+'</div>'+
-'<div class="row"><select id="sz" aria-label="Size">'+S.settings.sizes.map(function(x){return '<option value="'+esc(x.n)+'"'+(x.n==="25L"?" selected":"")+'>'+esc(x.n)+' (₱'+x.p+')</option>'}).join("")+'</select>'+fld("pr","Price ₱","number","sm")+'</div><div class="row"><label style="display:flex;gap:8px;align-items:center;flex:1"><input type="checkbox" id="pd" style="width:20px;height:20px"> Already paid</label><button class="pri" id="go">Add</button></div></div><div class="panel">'+
-items("deliver",function(e){return esc(e.name)+' <button class="tag '+(e.paid?"pd":"ut")+'" data-paid="'+e.id+'" style="background:none">'+(e.paid?"paid":"unpaid")+'</button><small>'+esc(sz(e))+' · '+peso(pr(e))+' × '+e.qty+' = '+peso(e.qty*pr(e))+'</small>'}).replace(/<span/g,"<span")+
-'<div class="item"><div class="n"><b>Total delivered</b></div><span class="q">'+sum("deliver")+'</span></div></div>'}
-if(tab==="gastos"){
-h='<div class="panel"><div class="row">'+fld("nm","What for (e.g. fuel)")+fld("a","₱","number","sm")+'</div><button class="pri" id="go" style="width:100%">Add</button></div><div class="panel">'+
-items("gastos",function(e){return esc(e.name||"Expense")+'<small>'+peso(e.amt)+'</small>'})+
-'<div class="item"><div class="n"><b>Total expenses</b></div><span class="q">'+peso(sum("gastos",function(e){return e.amt}))+'</span></div></div>'}
-if(tab==="sahod"){
-h='<div class="panel"><div class="row">'+fld("nm","Who (e.g. driver)")+fld("a","₱","number","sm")+'</div><button class="pri" id="go" style="width:100%">Add</button></div><div class="panel">'+
-autoRow()+items("sahod",function(e){return esc(e.name||"Salary")+'<small>'+peso(e.amt)+'</small>'})+
-'<div class="item"><div class="n"><b>Total salary</b></div><span class="q">'+peso(sum("sahod",function(e){return e.amt})+ap(day()).amt)+'</span></div></div>'}
-if(tab==="buod"){
-var dq=sum("deliver"),sd=sum("deliver",function(e){return e.qty*pr(e)}),sr=sum("refill",function(e){return e.qty*pr(e)}),benta=sd+sr,bayad=sum("deliver",function(e){return e.paid?e.qty*pr(e):0})+sum("refill",function(e){return e.paid?e.qty*pr(e):0}),
-g=sum("gastos",function(e){return e.amt}),s=sum("sahod",function(e){return e.amt})+ap(day()).amt,net=benta-g-s,col=S.entries.filter(function(e){return (e.type==="deliver"||e.type==="refill")&&!e.void&&e.paid&&(e.paidDate||e.date)===day()}).reduce(function(a,e){return a+e.qty*pr(e)},0),cash=col-g-s,rf=sum("refill");
-function r(l,v,c){return '<tr><td>'+l+'</td><td class="'+(c||"")+'">'+v+'</td></tr>'}
-h='<div class="panel"><table class="sum">'+r("Delivered",dq+" pc")+r("Refilled",rf+" pc")+pb(r)+r("Sales",peso(benta))+
-r("− Expenses",peso(g))+r("− Salary",peso(s))+'<tr class="t"><td>Profit</td><td class="'+(net<0?"neg":"pos")+'">'+peso(net)+'</td></tr></table></div>'+
-'<div class="panel"><table class="sum">'+r("Paid",peso(bayad),"pos")+r("Still unpaid",peso(benta-bayad),benta-bayad?"neg":"")+r("Collected today (incl. past unpaid)",peso(col))+r("Cash on hand (collected − expenses − salary)",peso(cash),cash<0?"neg":"")+
-r("Delivery sales",peso(sd))+r("Refill sales",peso(sr))+'</table></div>'+
-ut()+bkp()+autoP()}
-if(tab==="audit"){
-h='<div class="panel"><div class="note">Every addition, void, and change is recorded here. Voiding an entry never removes its record.</div>'+
-(S.audit.length?S.audit.slice(0,150).map(function(a){return '<div class="aud"><time>'+new Date(a.ts).toLocaleString("en-PH")+'</time><b>'+esc(a.action)+'</b> · '+esc(a.desc)+'</div>'}).join(""):'<div class="empty">No records yet.</div>')+'</div>'}
-document.getElementById("view").innerHTML=h;if(tab==="deliver")fillPrice()}
-document.addEventListener("click",function(ev){var t=ev.target;
-if(t.dataset.tab){tab=t.dataset.tab;render();return}
-if(t.dataset.void){toggleVoid(+t.dataset.void);return}
-if(t.dataset.paid){togglePaid(+t.dataset.paid);return}
-if(t.id==="go"){var q=+val("q")||0,a=document.getElementById("a")?+val("a")||0:0,nm=document.getElementById("nm")?val("nm"):"";
-if((tab==="refill"&&q>0)||(tab==="deliver"&&q>0&&nm)){var zz=val("sz"),pp=+val("pr")||sp(zz);S.cust[nm.toLowerCase()+"|"+zz]=pp;var pk=document.getElementById("pd").checked;add(tab,{name:nm,qty:q,size:zz,price:pp,paid:pk,paidDate:pk?day():null})}
-else if((tab==="gastos"||tab==="sahod")&&a>0)add(tab,{name:nm,amt:a})}
-if(t.id==="dl")xdl("Saved! ");
-if(t.id==="sh"){var f2=null;try{f2=new File([xbook()],xname(),{type:XT})}catch(e){}
-if(f2&&navigator.canShare&&navigator.share&&navigator.canShare({files:[f2]})){navigator.share({files:[f2],title:"Dhayne's backup"}).then(function(){S.settings.lastBackup=Date.now();save();document.getElementById("bkmsg").textContent="Sent! Backup saved."}).catch(function(){document.getElementById("bkmsg").textContent="Sending was cancelled. Tap Send backup again."})}
-else xdl("Your phone cannot send files from here, so the file was saved instead. ")}
-if(t.id==="rs"){var m2=document.getElementById("bkmsg2");if(!pend){m2.textContent="Please choose your backup file first."}else{var o=pend;o.settings=o.settings||{price:30};if(!o.settings.sizes)o.settings.sizes=[{n:"7L pababa",p:10},{n:"8-10L",p:15},{n:"25L",p:30}];o.cust=o.cust||{};o.audit=o.audit||[];S=o;pend=null;log("Restore","Restored from backup");save();render()}}
-});
-document.addEventListener("change",function(ev){if(ev.target.id==="bf"){var fl=ev.target.files[0],mm=document.getElementById("bkmsg2");pend=null;if(fl){mm.textContent="Reading file...";fl.arrayBuffer().then(xread).then(xdata).then(function(o){pend=o;mm.textContent="Backup found with "+o.entries.length+" records. Now tap Restore."}).catch(function(){mm.textContent="This is not a Dhayne backup file. Please choose the .xlsx file you saved from this app."})}}if(ev.target.id==="sz")fillPrice();
-if(ev.target.id==="arate"||ev.target.id==="amin"){var ar=S.settings.auto||{min:30,rate:10};if(ev.target.id==="arate")ar.rate=+ev.target.value||0;else ar.min=+ev.target.value||0;S.settings.auto=ar;log("Settings","Delivery boy pay: ₱"+ar.rate+" per piece from ₱"+ar.min);save();render()}if(ev.target.id==="tiers"){var t=ev.target.value.split(",").map(function(x){var a=x.split("="),v=(a[1]||"").split("/").map(function(y){return +y.trim()}).filter(function(y){return y>0});return{n:a[0].trim(),p:v[0]||0,a:v.slice(1)}}).filter(function(x){return x.n&&x.p>0});if(t.length){var f=function(l){return l.map(function(x){return x.n+"=₱"+x.p}).join("/")};log("Prices",f(S.settings.sizes)+" → "+f(t));S.settings.sizes=t;save();render()}}});
-document.getElementById("date").addEventListener("change",render);
-document.addEventListener("input",function(ev){if(ev.target.id==="nm")fillPrice()});
+function P(x){return '<div class="p">'+x+'</div>'}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dist(a,b,c,d){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function fee(m){return m<=500?0:m<=1000?5:m<=2000?10:m<=3000?15:m<=5000?20:m<=8000?30:40+5*Math.ceil((m-8000)/1000)}
+function alog(a,d){if(db&&U)db.collection("audit").add({ts:firebase.firestore.FieldValue.serverTimestamp(),uid:U.uid,email:U.email||"",role:"customer",action:a,desc:d}).catch(function(){})}
+function types(){return ["refill","gallon","bottled"].filter(function(t){return cat&&(cat[t]||[]).length})}
+function calc(){var L=(cat&&cat[type])||[],sub=0,qty=0,its=[];L.forEach(function(x,i){var q=Math.min(99,Math.max(0,Math.floor(+FM.q[type+i]||0)));if(q){its.push({n:x.n,p:x.p,q:q});sub+=q*x.p;qty+=q}});
+var d=null,f=0;if(FM.lat!=null&&cat&&cat.lat!=null){d=dist(cat.lat,cat.lng,FM.lat,FM.lng);f=fee(d)}var rw=RW[FM.rw],dc=0,ok=true;if(rw){if((LOY.points||0)<rw.pts)ok=false;else if(rw.t==="d10")dc=10;else if(rw.t==="fd")dc=f;else if(rw.t==="fr"){if(type!=="refill"||!its.length)ok=false;else dc=Math.max.apply(null,its.map(function(x){return x.p}))}}
+if(!ok)dc=0;return{its:its,sub:sub,qty:qty,d:d,fee:f,dc:dc,rw:ok&&rw?rw:null,total:Math.max(0,sub+f-dc)}}
+function sumHTML(){var c=calc();return '<div class="t"><span>Subtotal</span><span>'+peso(c.sub)+'</span></div><div class="t"><span>Delivery fee'+(c.d!=null?' ('+(c.d/1000).toFixed(1)+' km)':'')+'</span><span>'+(c.d!=null?peso(c.fee):'Add your location')+'</span></div>'+(c.dc?'<div class="t"><span>Reward ('+c.rw.label+')</span><span>-'+peso(c.dc)+'</span></div>':'')+'<div class="t big"><span>Total</span><span>'+peso(c.total)+'</span></div><div class="m">Pay cash on delivery (COD).</div>'}
+function rewardSel(){var p=LOY.points||0;return '<div class="m" style="margin-top:8px">Your points: '+p+'</div><select id="rw"><option value="">No reward</option>'+Object.keys(RW).map(function(k){return '<option value="'+k+'"'+(p<RW[k].pts?" disabled":"")+(FM.rw===k?" selected":"")+'>'+RW[k].label+' ('+RW[k].pts+' pts)</option>'}).join("")+'</select>'}
+function locUI(){var Ls=C.locs||[];return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+Ls.map(function(x,i){return '<button class="g" data-ll="'+i+'" style="width:auto;margin:0;padding:6px 12px">'+esc(x.n)+'</button>'}).join("")+'</div><div style="display:flex;gap:6px"><input id="ln" placeholder="Save this place as (Home, Work)" style="margin:0"><button class="g" id="sl" type="button" style="width:auto;margin:0">Save</button></div>'+(FM.lat!=null&&cat&&cat.lat!=null?'<button class="g" id="mp" type="button">'+(SHOWMAP?"Hide map":"View map")+'</button>':'')+(SHOWMAP?'<div id="map" style="height:220px;border-radius:12px;margin-top:8px"></div>':'')}
+function loadLF(cb){if(window.L)return cb();var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(l);var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=cb;document.head.appendChild(sc)}
+function showMap(){loadLF(function(){var el=$("map");if(!el||!window.L)return;var m=window.L.map(el).setView([FM.lat,FM.lng],14);window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);window.L.circleMarker([FM.lat,FM.lng],{radius:9,color:"#d6455a"}).addTo(m).bindPopup("Your location");window.L.circleMarker([cat.lat,cat.lng],{radius:9,color:"#1e6fe8"}).addTo(m).bindPopup("Dhayne's station");m.fitBounds([[FM.lat,FM.lng],[cat.lat,cat.lng]],{padding:[30,30]})})}
+function hintsHTML(){var h="";if(!mine.length)return h;var t=today(),td=mine.filter(function(o){return o.schedDate===t&&o.status!=="Completed"&&o.status!=="Cancelled"})[0];
+if(td)h+=P('<b>Delivery today</b><div class="m">'+esc(td.orderNo)+' is scheduled today, '+esc(td.slot)+'. Status: '+esc(td.status)+'</div>');
+var lr=mine.filter(function(o){return o.type==="refill"&&o.status==="Completed"&&o.createdAt&&o.createdAt.toDate})[0];if(lr){var dd=Math.floor((Date.now()-lr.createdAt.toDate().getTime())/864e5);if(dd>=7)h+=P('<b>Time to refill?</b><div class="m">It has been '+dd+' days since your last refill.</div><button data-ra="'+lr.id+'">Reorder in one tap</button>')}
+var lo=mine[0],fr={};mine.forEach(function(o){(o.items||[]).forEach(function(i){fr[i.n]=(fr[i.n]||0)+i.q})});var tp=Object.keys(fr).sort(function(a,b){return fr[b]-fr[a]}).slice(0,3);
+return h+P('<h2>Order again</h2><div class="m">Last order: '+(lo.items||[]).map(function(x){return x.q+" × "+esc(x.n)}).join(", ")+'</div><button data-ra="'+lo.id+'">Order again</button>'+(tp.length?'<div class="m" style="margin-top:8px">You often order: '+tp.map(esc).join(", ")+'</div>':''))}
+function fbHTML(o){var h=o.riderName&&o.status!=="Completed"?'<div class="m">Rider: '+esc(o.riderName)+'</div>':'';if(o.status!=="Completed")return h;if((C.fb||{})[o.id])return h+'<div class="m ok">Thanks for your feedback!</div>';
+if(FBO===o.id)return h+'<select id="fs"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select><select id="fk"><option>Rating</option><option>Suggestion</option><option>Complaint</option></select><textarea id="fc" rows="2" placeholder="Comments (optional)"></textarea><button data-fbs="'+o.id+'">Send feedback</button>';return h+'<button class="g" data-fb="'+o.id+'">Rate this order</button>'}
+function loyHTML(){return P('<h2>Loyalty rewards</h2><div style="font:600 28px ui-rounded,system-ui,sans-serif">'+(LOY.points||0)+' points</div><div class="m">Earned '+(LOY.earned||0)+' · Redeemed '+(LOY.redeemed||0)+'</div><div class="m" style="margin-top:8px">100 points = ₱10 discount<br>300 points = free delivery<br>500 points = free refill</div><div class="m">Points are added when your order is completed. Pick a reward on the order screen.</div>')}
+function reorder(id){var o=mine.filter(function(x){return x.id===id})[0];if(!o)return;type=o.type;FM.q={};(cat&&cat[type]||[]).forEach(function(x,i){var it=(o.items||[]).filter(function(y){return y.n===x.n})[0];if(it)FM.q[type+i]=it.q});FM.ad=o.address||"";FM.lm=o.landmark||"";FM.lat=o.lat;FM.lng=o.lng;FM.cn=o.cname||FM.cn;FM.cp=o.phone||FM.cp;FM.rw="";tab="order";MSG="";draw();window.scrollTo(0,0)}
+function saveC(){try{localStorage.setItem(K,JSON.stringify(C))}catch(x){}}
+function orderHTML(){var ts=types();if(!cat||cat.lat==null||!ts.length)return P('<h2>Ordering is not open yet</h2><div class="m">Please check back soon.</div>');if(ts.indexOf(type)<0)type=ts[0];
+var L=cat[type];return hintsHTML()+P('<h2>What do you need?</h2><div class="seg">'+ts.map(function(t){return '<button data-ty="'+t+'" class="'+(t===type?"on":"")+'">'+TN[t]+'</button>'}).join("")+'</div>'+(type==="refill"?'<div class="m" style="margin-bottom:6px">We pick up your container, refill it, and deliver it back.</div>':'')+
+L.map(function(x,i){return '<div class="r"><b>'+esc(x.n)+'<div class="m">'+peso(x.p)+(type==="bottled"?" per case":" each")+'</div></b><input type="number" inputmode="numeric" min="0" max="99" id="q'+i+'" value="'+(FM.q[type+i]||"")+'" placeholder="0"></div>'}).join("")+(type==="bottled"&&cat.minCases?'<div class="m">Minimum order: '+cat.minCases+' cases</div>':''))+
+P('<h2>Delivery</h2><input id="cn" placeholder="Your name" value="'+esc(FM.cn)+'"><input id="cp" type="tel" placeholder="Mobile number" value="'+esc(FM.cp)+'"><textarea id="ad" rows="2" placeholder="Address (street, barangay)">'+esc(FM.ad)+'</textarea><input id="lm" placeholder="Landmark (required)" value="'+esc(FM.lm)+'">'+
+'<button class="g" id="gp" type="button">Use my current location</button><div class="m" id="gs" style="margin:6px 0 10px">'+(FM.lat!=null?'Location saved.':'Location needed to compute the delivery fee.')+'</div>'+locUI()+
+'<div class="ck"><input type="checkbox" id="gate"'+(FM.gate?" checked":"")+'><label for="gate">Leave at gate</label></div><div class="ck"><input type="checkbox" id="call"'+(FM.call?" checked":"")+'><label for="call">Call before delivery</label></div><input id="sp" placeholder="Special instructions (optional)" value="'+esc(FM.sp)+'">'+
+'<div class="m">Delivery date and time</div><input type="date" id="dt" min="'+today()+'" value="'+(FM.dt||today())+'"><select id="sl">'+SLOTS.map(function(s){return '<option'+(s===FM.sl?" selected":"")+'>'+s+'</option>'}).join("")+'</select>')+
+P('<h2>Summary</h2><div id="sm">'+sumHTML()+'</div>'+rewardSel()+'<button id="go"'+(U&&U.emailVerified?"":" disabled")+'>Place order</button><div id="msg" class="m" style="margin-top:8px">'+MSG+'</div>')}
+function mineHTML(){if(!mine.length)return P('<h2>My orders</h2><div class="m">No orders yet.</div>');return mine.map(function(o){var fl=FLOW[o.type]||FLOW.gallon,i=Math.max(0,fl.indexOf(o.status)),pc=o.status==="Cancelled"?0:Math.round((i+1)/fl.length*100);
+return P('<div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(o.orderNo)+'</b><span class="tag">'+esc(o.status)+'</span></div><div class="m">'+TN[o.type]+' · '+esc(o.schedDate)+' '+esc(o.slot)+'</div><div>'+(o.items||[]).map(function(x){return x.q+" × "+esc(x.n)}).join(", ")+'</div><div class="m">Subtotal '+peso(o.subtotal)+' · Delivery '+peso(o.fee)+'</div><div><b>Total '+peso(o.total)+'</b> · '+(o.paid?'<span class="ok">Paid '+esc(o.payDate||"")+'</span>':'Unpaid (COD)')+'</div><div class="bar"><i style="width:'+pc+'%"></i></div>'+fbHTML(o))}).join("")}
+function authHTML(){var t=V==="register"?"Create account":V==="reset"?"Reset password":"Log in";return P('<h2>'+t+'</h2><input id="em" type="email" placeholder="Email" autocomplete="email">'+(V==="reset"?'':'<input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="'+(V==="register"?"new-password":"current-password")+'">')+
+'<button id="au">'+t+'</button><div class="m" style="margin:8px 0">'+MSG+'</div>'+(V!=="login"?'<button class="g" data-v="login">Back to log in</button>':'<button class="g" data-v="register">New here? Create account</button><button class="g" data-v="reset">Forgot password</button>'))}
+function drawMenu(){var act=mine.filter(function(o){return o.status!=="Completed"&&o.status!=="Cancelled"}).length,mb=$("mbd");if(mb)mb.textContent=act||"";var m=$("dmenu");if(!m)return;m.innerHTML=[["order","🛒","Order water"],["mine","📋","My orders"],["acct","⭐","Account and rewards"]].map(function(x){return '<button class="dm" data-t="'+x[0]+'" aria-selected="'+(tab===x[0])+'"><span class="ic">'+x[1]+'</span><span class="lb">'+x[2]+'</span>'+(x[0]==="mine"&&act?'<span class="cnt">'+act+'</span>':'')+'</button>'}).join("")+(U?'<div class="df"><div class="m">'+esc(U.email)+'</div><button class="g" id="lo">Log out</button></div>':'')}
+function draw(){var a=$("app");document.body.classList.toggle("in",!!(U&&ready));if(!ready){a.innerHTML=P('<h2>Ordering is not open yet</h2><div class="m">Please check back soon.</div>');return}if(!U){a.innerHTML=authHTML();return}
+var b=U.emailVerified?"":P('<h2>Verify your email</h2><div class="m">We sent a link to '+esc(U.email)+'. Open it, then tap below. Check your spam folder too.</div><button id="vf">I verified my email</button><button class="g" id="rs">Resend email</button>');
+a.innerHTML=b+(tab==="order"?orderHTML():tab==="mine"?mineHTML():loyHTML()+P('<h2>Account</h2><div>'+esc(U.email)+'</div><div class="m">'+(U.emailVerified?"Email verified":"Email not verified")+'</div><button class="g" id="lo">Log out</button>'));drawMenu()}
+function err(e){var c=(e&&e.code)||"";return /invalid|wrong|user-not/.test(c)?"Wrong email or password.":/already/.test(c)?"This email is already registered. Try logging in.":/weak/.test(c)?"Password must be at least 6 characters.":/too-many/.test(c)?"Too many tries. Please wait a few minutes.":/network/.test(c)?"No internet connection.":"Something went wrong. Please try again."}
+document.addEventListener("input",function(e){var i=e.target.id,v=e.target.value;if(/^q\d+$/.test(i)){FM.q[type+i.slice(1)]=v;$("sm").innerHTML=sumHTML()}else if(["cn","cp","ad","lm","sp","dt","sl"].indexOf(i)>=0)FM[i]=v;else if(i==="gate"||i==="call")FM[i]=e.target.checked;else if(i==="rw"){FM.rw=v;$("sm").innerHTML=sumHTML()}});
+document.addEventListener("click",function(e){var t=e.target;var dmb=t.closest&&t.closest(".dm");if(dmb){t=dmb;document.body.classList.remove("open")}
+if(t.closest&&t.closest("#menu")){document.body.classList.add("open");return}
+if(t.id==="ov"||t.id==="mclose"){document.body.classList.remove("open");return}
+var d=t.dataset||{},i=t.id;
+if(d.ra){reorder(d.ra);return}
+if(d.fb){FBO=d.fb;draw();return}
+if(d.fbs){var oo=mine.filter(function(x){return x.id===d.fbs})[0];if(!oo)return;t.disabled=true;db.collection("feedback").add({uid:U.uid,orderId:oo.id,orderNo:oo.orderNo,stars:+$("fs").value,kind:$("fk").value,comment:$("fc").value.trim().slice(0,300),ts:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){C.fb=C.fb||{};C.fb[oo.id]=1;saveC();FBO=null;alog("Feedback",oo.orderNo);draw()}).catch(function(){t.disabled=false});return}
+if(d.ll!==undefined){var lc=(C.locs||[])[+d.ll];if(lc){FM.ad=lc.ad;FM.lm=lc.lm;FM.lat=lc.lat;FM.lng=lc.lng;draw()}return}
+if(i==="sl"){var ln=$("ln").value.trim();if(!ln||FM.lat==null||!FM.ad.trim()){$("gs").textContent="Fill in the address and tap Use my current location first.";return}C.locs=(C.locs||[]).filter(function(x){return x.n!==ln}).concat([{n:ln,ad:FM.ad.trim(),lm:FM.lm.trim(),lat:FM.lat,lng:FM.lng}]).slice(-4);saveC();draw();return}
+if(i==="mp"){SHOWMAP=!SHOWMAP;draw();if(SHOWMAP)showMap();return}
+if(d.ty){type=d.ty;draw();return}if(d.t){tab=d.t;MSG="";draw();return}if(d.v){V=d.v;MSG="";draw();return}
+if(i==="au"){var em=$("em").value.trim(),pw=$("pw")?$("pw").value:"";if(!em)return;MSG="";
+if(V==="reset")au.sendPasswordResetEmail(em).then(function(){MSG="Reset link sent. Check your email.";draw()}).catch(function(x){MSG=err(x);draw()});
+else if(V==="register")au.createUserWithEmailAndPassword(em,pw).then(function(c){c.user.sendEmailVerification();alog("Register","New customer account")}).catch(function(x){MSG=err(x);draw()});
+else au.signInWithEmailAndPassword(em,pw).then(function(){alog("Login","Customer login")}).catch(function(x){MSG=err(x);draw()});return}
+if(i==="lo"){document.body.classList.remove("open");au.signOut();return}if(i==="rs"){U.sendEmailVerification().then(function(){t.textContent="Sent! Check your email"}).catch(function(){t.textContent="Try again later"});return}
+if(i==="vf"){U.reload().then(function(){return U.getIdToken(true)}).then(function(){U=au.currentUser;draw()});return}
+if(i==="gp"){var gs=$("gs");gs.textContent="Finding your location...";if(!navigator.geolocation){gs.textContent="Location is not available on this phone.";return}
+navigator.geolocation.getCurrentPosition(function(p){FM.lat=p.coords.latitude;FM.lng=p.coords.longitude;gs.textContent="Location saved.";$("sm").innerHTML=sumHTML()},function(){gs.textContent="Could not get your location. Allow location access and try again."},{enableHighAccuracy:true,timeout:15000});return}
+if(i==="go"){var c=calc(),m=$("msg"),bad=function(s){m.innerHTML='<span class="bad">'+s+'</span>'};
+if(!c.its.length)return bad("Please enter how many you want.");
+if(type==="bottled"&&cat.minCases&&c.qty<cat.minCases)return bad("Minimum order is "+cat.minCases+" cases.");
+if(!FM.cn.trim()||FM.cp.replace(/\D/g,"").length<7||!FM.ad.trim())return bad("Please fill in your name, mobile number and address.");
+if(!FM.lm.trim())return bad("Please add a landmark.");if(c.d==null)return bad("Please tap Use my current location.");
+if(c.d>(cat.maxKm||15)*1000)return bad("Sorry, you are outside our delivery area ("+(cat.maxKm||15)+" km).");
+if((FM.dt||today())<today())return bad("Please choose today or a later date.");
+if(FM.rw&&!c.rw)return bad("You do not have enough points for that reward.");
+t.disabled=true;var no="DW-"+today().slice(5).replace("-","")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+C=Object.assign(C,{cn:FM.cn.trim(),cp:FM.cp.trim(),ad:FM.ad.trim(),lm:FM.lm.trim(),lat:FM.lat,lng:FM.lng});saveC();
+var nt=[];if(FM.gate)nt.push("Leave at gate");if(FM.call)nt.push("Call before delivery");
+var od={uid:U.uid,orderNo:no,type:type,cname:C.cn,phone:C.cp,address:C.ad,landmark:C.lm,lat:C.lat,lng:C.lng,distanceM:Math.round(c.d),fee:c.fee,items:c.its,subtotal:c.sub,total:c.total,payment:"COD",paid:false,payDate:null,schedDate:FM.dt||today(),slot:FM.sl,notes:nt,special:FM.sp.trim().slice(0,200),status:FLOW[type][0],createdAt:firebase.firestore.FieldValue.serverTimestamp()};if(c.rw)od.redeem={type:c.rw.t,pts:c.rw.pts,discount:c.dc,label:c.rw.label};
+db.collection("orders").add(od)
+.then(function(){alog("Order placed",no+" "+TN[type]+" "+peso(c.total));FM.q={};FM.sp="";FM.rw="";MSG='<span class="ok">Order sent! Order no. '+no+'</span>';tab="mine";draw()}).catch(function(){t.disabled=false;bad("Could not send. Check your internet and verify your email.")})}});
+function start(){if(!F||!window.firebase||String(F.apiKey||"").indexOf("PASTE")===0){draw();return}
+try{firebase.initializeApp(F);db=firebase.firestore();au=firebase.auth();ready=true;
+db.collection("settings").doc("catalog").onSnapshot(function(d){cat=d.exists?d.data():null;if(U&&tab==="order")draw()},function(){});
+au.onAuthStateChanged(function(u){U=u;if(unsub){unsub();unsub=null}if(unsub2){unsub2();unsub2=null}mine=[];LOY={points:0,earned:0,redeemed:0};if(u){unsub2=db.collection("loyalty").doc(u.uid).onSnapshot(function(d){LOY=d.exists?d.data():{points:0,earned:0,redeemed:0};if(tab==="acct")draw()},function(){});unsub=db.collection("orders").where("uid","==",u.uid).onSnapshot(function(s){mine=s.docs.map(function(d){var o=d.data();o.id=d.id;return o}).sort(function(a,b){return((b.createdAt&&b.createdAt.seconds)||9e9)-((a.createdAt&&a.createdAt.seconds)||9e9)});drawMenu();if(tab==="mine")draw()},function(){})}draw()})}
+catch(e){$("app").innerHTML=P("Could not start. Please reload.")}}
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
-load();document.getElementById("date").value=today();render();
-</script>
-</body>
-</html>
+start();
+</script></body></html>
