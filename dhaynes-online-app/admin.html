@@ -53,18 +53,42 @@ details.panel summary{cursor:pointer}.panel a{color:var(--blue)}
 .note{font-size:13px;color:var(--mute)}
 @media (max-width:380px){.tabs button{font-size:11px}h1{font-size:22px}#date{width:128px}}
 </style>
+<style id="v2">
+#menu{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:22px;line-height:1;padding:0;margin:0;position:relative;cursor:pointer;flex:0 0 auto;box-shadow:none;width:44px}
+#menu .bd{position:absolute;top:-6px;right:-6px;background:#ff4d6d;color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 6px;line-height:1.4}
+#menu .bd:empty{display:none}
+#ov{position:fixed;inset:0;background:rgba(5,20,50,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+body.open #ov{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:300px;max-width:86vw;background:var(--card);color:var(--ink);z-index:50;transform:translateX(-106%);transition:transform .25s ease;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 24px);box-shadow:none;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+body.open #drawer{transform:none;visibility:visible;box-shadow:10px 0 36px rgba(0,0,0,.28);transition:transform .25s ease}
+.dm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:12px 14px;border-radius:14px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;margin:2px 0;box-shadow:none}
+.dm[aria-selected=true]{background:var(--blue);color:#fff}
+.dm .ic{width:26px;text-align:center;font-size:19px}.dm .lb{flex:1}
+.dm .cnt{font-size:12px;background:#ff4d6d;color:#fff;border-radius:99px;padding:1px 9px}
+.dm .lk{font-size:13px;opacity:.7}
+.dh{font-size:11px;letter-spacing:.09em;color:var(--mute);padding:16px 14px 4px;font-weight:700}
+.df{margin-top:18px;padding:14px;border-top:1px solid var(--line)}
+.pt{margin:8px 2px 2px;font:600 24px ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)!important}
+.panel,.p{border:1px solid var(--line);border-radius:20px}
+input,select,textarea{font-size:16px}
+body.lock{overflow:hidden}
+@media (min-width:900px){body.adm{padding-left:300px}body.adm #drawer{transform:none;visibility:visible;box-shadow:none;border-right:1px solid var(--line)}body.adm #menu,body.adm #ov,body.adm #mclose{display:none!important}}
+#date{width:124px!important;font-size:14px!important;padding:7px 10px!important}
+.hero .in{gap:10px!important}
+</style>
 </head>
-<body>
-<header class="hero"><div class="in"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="#fff"/><path d="M11 20a5 5 0 0 0 5 5" stroke="#35c4e6" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><h1>Dhayne's</h1><div class="sub">Admin · Water Refilling Station</div></div></div><input type="date" id="date" aria-label="Date"></div>
+<body class="adm">
+<header class="hero"><div class="in"><button id="menu" aria-label="Open menu">☰<span class="bd" id="mbd"></span></button><div class="brand" style="flex:1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="#fff"/><path d="M11 20a5 5 0 0 0 5 5" stroke="#35c4e6" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><h1>Dhayne's</h1><div class="sub">Admin</div></div></div><input type="date" id="date" aria-label="Date"></div>
 <svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11C50 0 100 22 160 11S280 0 340 11 400 14 400 11V22H0Z"/></svg></header>
 <main><div id="sosbox"></div><div id="view"></div></main>
-<nav class="tabs" role="tablist" id="tabs"></nav>
+<div id="ov"></div><aside id="drawer" aria-label="Menu"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px 6px"><b style="font:600 20px ui-rounded,system-ui,sans-serif">Menu</b><button id="mclose" aria-label="Close menu" style="width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;background:none;border:0;color:var(--mute);box-shadow:none">✕</button></div><div id="tabs"></div></aside>
 <script src="config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-var TABS=[["orders","Orders"],["refill","Refill"],["deliver","Deliver"],["gastos","Expenses"],["sahod","Salary"],["stock","Stock"],["reports","Reports"],["analytics","Analytics"],["feedback","Feedback"],["riders","Riders"],["buod","Summary"],["audit","Audit"]];
+var TABS=[["orders","Orders"],["refill","Refill"],["deliver","Deliver"],["gastos","Expenses"],["sahod","Salary"],["buod","Summary"],["stock","Stock"],["reports","Reports"],["analytics","Analytics"],["feedback","Feedback"],["riders","Riders"],["audit","Audit"]];
 var LBL={refill:"Refill",deliver:"Deliver",gastos:"Expenses",sahod:"Salary"};
 var S={settings:{price:30},entries:[],audit:[]},tab="orders",KEY="refill-logbook-v1";
 function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}S.settings=S.settings||{price:30};if(!S.settings.tiers)S.settings.tiers=[30,35,45];if(!S.settings.sizes)S.settings.sizes=[{n:"7L pababa",p:10},{n:"8-10L",p:15},{n:"25L",p:30,a:[35,45]}];S.settings.sizes.forEach(function(x){if(x.n==="25L"&&!x.a)x.a=[35,45]});if(!S.cust)S.cust={}}
@@ -79,7 +103,7 @@ function aWhen(t){return t&&t.toDate?t.toDate().toLocaleString("en-PH",{month:"s
 function alog(a,d){if(FDB&&AU)FDB.collection("audit").add({ts:firebase.firestore.FieldValue.serverTimestamp(),uid:AU.uid,email:AU.email||"",role:"admin",action:a,desc:d}).catch(function(){})}
 function isPend(o){return o.status==="Pending"||o.status==="Pending Pickup"}
 function beep(){try{var c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop()},400);if(navigator.vibrate)navigator.vibrate(300)}catch(e){}}
-function refresh(){var a=document.activeElement,b=document.querySelector('[data-tab="orders"]');if(b)b.textContent="Orders"+(NEW?" ("+NEW+")":"");document.title=(NEW?"("+NEW+") ":"")+"Dhayne's Admin";if(tab!=="orders"&&tab!=="audit")return;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;render()}
+function refresh(){var a=document.activeElement;var mb=document.getElementById("mbd");if(mb)mb.textContent=NEW||"";var tb1=document.getElementById("tabs");if(tb1)tb1.innerHTML=menuHTML();document.title=(NEW?"("+NEW+") ":"")+"Dhayne's Admin";if(tab!=="orders"&&tab!=="audit")return;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;render()}
 function fbInit(){var cf=window.FB;if(!cf||!window.firebase||String(cf.apiKey||"").indexOf("PASTE")===0)return;
 try{firebase.initializeApp(cf);FDB=firebase.firestore();try{FDB.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
 firebase.auth().onAuthStateChanged(function(u){AU=u;UN.forEach(function(f){f()});UN=[];OR=[];AUD=[];NEW=0;gotFirst=false;if(u){listen();listen2()}render()})}catch(e){AM="Could not start online mode."}}
@@ -125,6 +149,15 @@ UN.push(FDB.collection("feedback").orderBy("ts","desc").limit(100).onSnapshot(fu
 UN.push(FDB.collection("sos").where("resolved","==",false).onSnapshot(function(s){var n=s.docs.length;if(n>SOSN){beep();setTimeout(beep,700);setTimeout(beep,1400)}SOSN=n;SOS=s.docs.map(function(d){var o=d.data();o.id=d.id;return o});showSos()},function(){}))}
 function setStatus(o,st){var up={status:st},ea=0,rp=(o.redeem&&o.redeem.pts)||0;if(st==="Completed"&&!o.pointsDone&&o.uid){ea=Math.floor((o.subtotal||0)/((CAT&&CAT.ptsPer)||5));up.pointsDone=true}
 FDB.collection("orders").doc(o.id).update(up).then(function(){alog("Order status",o.orderNo+": "+o.status+" -> "+st);if(up.pointsDone){var inc=firebase.firestore.FieldValue.increment;FDB.collection("loyalty").doc(o.uid).set({name:o.cname,points:inc(ea-rp),earned:inc(ea),redeemed:inc(rp)},{merge:true}).then(function(){alog("Loyalty",o.orderNo+": +"+ea+" pts"+(rp?", -"+rp+" redeemed":""))})}if(st==="Completed")toLog(o)}).catch(function(){AM="Could not update. Check your internet."})}
+var MAPON=false,PICK=null,AMAP=null;
+function parseLL(t){t=String(t);return t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||t.match(/[?&](?:q|ll|query|destination)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/)||t.match(/(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)/)}
+function loadLF(cb){if(window.L)return cb();var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(l);var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=cb;document.head.appendChild(sc)}
+function initMap(){loadLF(function(){var el=document.getElementById("amap");if(!el||!window.L)return;var has=CAT&&CAT.lat!=null,c=PICK||(has?[CAT.lat,CAT.lng]:[14.5995,120.9842]);if(AMAP){try{AMAP.remove()}catch(e){}}
+AMAP=window.L.map(el).setView(c,PICK||has?16:12);window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(AMAP);var mk=null,put=function(ll){PICK=[ll.lat,ll.lng];if(mk)mk.setLatLng(ll);else mk=window.L.circleMarker(ll,{radius:11,color:"#d6455a",fillOpacity:.5}).addTo(AMAP);var pt=document.getElementById("pickt");if(pt)pt.textContent="Selected: "+ll.lat.toFixed(5)+", "+ll.lng.toFixed(5)+". Tap Use this spot."};
+if(PICK)put({lat:PICK[0],lng:PICK[1]});AMAP.on("click",function(e){put(e.latlng)})})}
+var TI={orders:"🛒",refill:"💧",deliver:"🚚",gastos:"💸",sahod:"👷",buod:"📊",stock:"📦",reports:"📑",analytics:"📈",feedback:"⭐",riders:"🏍️",audit:"📜"},TH={orders:"ONLINE",refill:"LOGBOOK",stock:"BUSINESS",feedback:"PEOPLE",audit:"SECURITY"};
+function menuHTML(){return TABS.map(function(t){var k=t[0];return(TH[k]?'<div class="dh">'+TH[k]+'</div>':'')+'<button class="dm" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'"><span class="ic">'+TI[k]+'</span><span class="lb">'+t[1]+'</span>'+(k==="orders"&&NEW?'<span class="cnt">'+NEW+'</span>':(PROT.indexOf(k)>=0&&!unlocked()?'<span class="lk">🔒</span>':''))+'</button>'}).join("")+(AU?'<div class="df"><div class="note">'+esc(AU.email)+'</div><button id="aout" style="width:100%;margin-top:8px">Log out</button></div>':'')}
+function pageHead(){var t=TABS.filter(function(x){return x[0]===tab})[0];return '<h2 class="pt">'+(TI[tab]||"")+" "+(t?t[1]:"")+'</h2>'}
 function fmtL(l){return(l||[]).map(function(x){return x.n+"="+x.p}).join(", ")}
 function pl(t){return String(t||"").split(",").map(function(x){var a=x.split("=");return{n:a[0].trim(),p:+(a[1]||0)}}).filter(function(x){return x.n&&x.p>0})}
 function ocard(o){var fl=FLOW[o.type]||FLOW.gallon,i=fl.indexOf(o.status),nx=fl[i+1],closed=o.status==="Completed"||o.status==="Cancelled",n=(o.notes||[]).concat(o.special?[o.special]:[]).join(", ");
@@ -137,7 +170,7 @@ function ordersHTML(){var cf=window.FB;if(!cf||!window.firebase||String(cf.apiKe
 if(!AU)return '<div class="panel"><b>Admin login</b><div class="row" style="margin-top:8px"><input id="ae" type="email" placeholder="Admin email"></div><div class="row"><input id="ap" type="password" placeholder="Password"></div><button class="pri" id="alogin" style="width:100%">Log in</button><div class="note" style="margin-top:8px">'+esc(AM)+'</div></div>';
 var c=CAT||{},act=OR.filter(function(o){return o.status!=="Completed"&&o.status!=="Cancelled"}).sort(function(a,b){return(a.schedDate+a.slot)<(b.schedDate+b.slot)?-1:1}),dn=OR.filter(function(o){return o.status==="Completed"||o.status==="Cancelled"}).slice(0,20);
 return '<div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="note">'+esc(AU.email)+'</span><button id="aout">Log out</button></div>'+
-(unlocked()?'<details class="panel"><summary><b>Shop settings (prices, location)</b></summary><div class="note" style="margin:8px 0">Station location: '+(c.lat!=null?c.lat.toFixed(5)+", "+c.lng.toFixed(5):"NOT SET (customers cannot order until you set it)")+'</div><button id="setloc" style="width:100%;margin-bottom:8px">Set station location to where I am now</button><div class="note">Or paste the coordinates from Google Maps (example: 14.59951, 120.98422)</div><div class="row"><input id="cll" placeholder="14.59951, 120.98422"><button id="setll" class="pri" style="flex:0 0 auto">Save</button></div>'+
+(unlocked()?'<details class="panel"><summary><b>Shop settings (prices, location)</b></summary><div class="note" style="margin:8px 0">Station location: '+(c.lat!=null?c.lat.toFixed(5)+", "+c.lng.toFixed(5):"NOT SET (customers cannot order until you set it)")+'</div><button id="setloc" style="width:100%;margin-bottom:8px">Set station location to where I am now</button><div class="note">Or paste coordinates or a full Google Maps link</div><div class="row"><input id="cll" placeholder="14.59951, 120.98422"><button id="setll" class="pri" style="flex:0 0 auto">Save</button></div><button id="pickmap" style="width:100%;margin-bottom:8px">'+(MAPON?"Hide map":"Pick on map")+'</button>'+(MAPON?'<div class="row"><input id="mq" placeholder="Search a place (e.g. Tondo Manila)"><button id="mgo" style="flex:0 0 auto">Search</button></div><div id="amap" style="height:280px;border-radius:12px;margin-bottom:8px"></div><div class="note" id="pickt" style="margin-bottom:8px">Tap the exact spot of your station on the map.</div><button class="pri" id="usepick" style="width:100%;margin-bottom:10px">Use this spot as my station</button>':'')+''+
 '<div class="note">Refill prices per container (name=price, separated by commas)</div><input id="cr" value="'+esc(c.refill?fmtL(c.refill):S.settings.sizes.map(function(x){return x.n+"="+x.p}).join(", "))+'"><div class="note">New gallons (name=price)</div><input id="cg" value="'+esc(fmtL(c.gallon))+'" placeholder="Slim gallon=200, Round gallon=250"><div class="note">Bottled water per case (name=price)</div><input id="cb" value="'+esc(fmtL(c.bottled))+'" placeholder="350ml=150, 500ml=180, 1L=220">'+
 '<div class="note">Minimum bottled cases</div><input id="cm" type="number" value="'+(c.minCases||"")+'"><div class="note">Delivery radius (km)</div><input id="cx" type="number" value="'+(c.maxKm||15)+'"><button class="pri" id="savecat" style="width:100%">Save settings</button><div class="note" id="smsg" style="margin-top:6px"></div></details>':'<div class="panel"><button id="unlockset" style="width:100%">Unlock shop settings (PIN)</button></div>')+
 (act.length?act.map(ocard).join(""):'<div class="panel"><div class="empty">No active orders.</div></div>')+(dn.length?'<div class="note" style="margin:14px 4px 0">Recently finished</div>'+dn.map(ocard).join(""):'')}
@@ -229,9 +262,9 @@ return l.map(function(e){return '<div class="item"><div class="n '+(e.void?"void
 '<button data-void="'+e.id+'" aria-label="'+(e.void?"Restore":"Void")+'">'+(e.void?"Restore":"Void")+'</button></div>'}).join("")}
 function render(){
 var tb=document.getElementById("tabs");
-tb.innerHTML=TABS.map(function(t){return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+(t[0]==="orders"&&NEW?" ("+NEW+")":"")+'</button>'}).join("");
+tb.innerHTML=menuHTML();var mb0=document.getElementById("mbd");if(mb0)mb0.textContent=NEW||"";
 var h="";
-if((PROT.indexOf(tab)>=0||ASK)&&!unlocked()){document.getElementById("view").innerHTML=pinHTML();return}
+if((PROT.indexOf(tab)>=0||ASK)&&!unlocked()){document.getElementById("view").innerHTML=pageHead()+pinHTML();return}
 if(tab==="orders"){h=ordersHTML()}
 if(tab==="stock"){h=stockHTML()}
 if(tab==="reports"){h=reportsHTML()}
@@ -267,8 +300,11 @@ ut()+bkp()+autoP()}
 if(tab==="audit"){
 h=audHTML()+'<div class="panel"><div class="note">Every addition, void, and change is recorded here. Voiding an entry never removes its record.</div>'+
 (S.audit.length?S.audit.slice(0,150).map(function(a){return '<div class="aud"><time>'+new Date(a.ts).toLocaleString("en-PH")+'</time><b>'+esc(a.action)+'</b> · '+esc(a.desc)+'</div>'}).join(""):'<div class="empty">No records yet.</div>')+'</div>'}
-document.getElementById("view").innerHTML=h;if(tab==="deliver")fillPrice()}
+document.getElementById("view").innerHTML=pageHead()+h;if(tab==="deliver")fillPrice();if(tab==="orders"&&MAPON&&unlocked())initMap()}
 document.addEventListener("click",function(ev){var t=ev.target;
+var dmb=t.closest&&t.closest(".dm");if(dmb){t=dmb;document.body.classList.remove("open")}
+if(t.closest&&t.closest("#menu")){document.body.classList.add("open");return}
+if(t.id==="ov"||t.id==="mclose"){document.body.classList.remove("open");return}
 if(unlocked())PIN_OK=Date.now()+300000;
 if(t.dataset.tab)ASK=false;
 if(t.dataset.rp){RP=t.dataset.rp;render();return}
@@ -283,7 +319,10 @@ if(t.dataset.op){var o2=OR.filter(function(x){return x.id===t.dataset.op})[0];if
 if(t.id==="alogin"){AM="";firebase.auth().signInWithEmailAndPassword(val("ae"),document.getElementById("ap").value).then(function(){alog("Login","Admin login")}).catch(function(){AM="Wrong email or password.";render()});return}
 if(t.id==="aout"){firebase.auth().signOut();return}
 if(t.id==="setloc"){if(!navigator.geolocation)return;document.getElementById("smsg").textContent="Finding location...";navigator.geolocation.getCurrentPosition(function(p){FDB.collection("settings").doc("catalog").set({lat:p.coords.latitude,lng:p.coords.longitude},{merge:true}).then(function(){alog("Settings","Station location set");document.getElementById("smsg").textContent="Location saved."})},function(){document.getElementById("smsg").textContent="Could not get location. Allow location access."},{enableHighAccuracy:true,timeout:15000});return}
-if(t.id==="setll"){var mm=String(val("cll")).match(/(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)/),sm=document.getElementById("smsg");if(!mm||Math.abs(+mm[1])>90||Math.abs(+mm[2])>180){sm.textContent="Please paste coordinates like 14.59951, 120.98422";return}FDB.collection("settings").doc("catalog").set({lat:+mm[1],lng:+mm[2]},{merge:true}).then(function(){alog("Settings","Station location typed in");sm.textContent="Location saved."}).catch(function(){sm.textContent="Could not save."});return}
+if(t.id==="pickmap"){MAPON=!MAPON;render();return}
+if(t.id==="mgo"){var qq=val("mq");if(!qq||!AMAP)return;fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q="+encodeURIComponent(qq)).then(function(r){return r.json()}).then(function(a){var pt=document.getElementById("pickt");if(a&&a[0])AMAP.setView([+a[0].lat,+a[0].lon],17);else if(pt)pt.textContent="Place not found. Try a simpler name, or just move the map and tap."}).catch(function(){});return}
+if(t.id==="usepick"){var pt2=document.getElementById("pickt");if(!PICK){if(pt2)pt2.textContent="Tap the map first.";return}saveCat({lat:PICK[0],lng:PICK[1]},"Station location picked on map","Location saved.");if(pt2)pt2.textContent="Saved!";return}
+if(t.id==="setll"){var mm=parseLL(val("cll")),sm=document.getElementById("smsg");if(!mm||Math.abs(+mm[1])>90||Math.abs(+mm[2])>180){sm.textContent=/goo\.gl|maps\.app/.test(val("cll"))?"Short links cannot be read. Open the link, then copy the full address from the top of the browser.":"Please paste coordinates like 14.59951, 120.98422";return}FDB.collection("settings").doc("catalog").set({lat:+mm[1],lng:+mm[2]},{merge:true}).then(function(){alog("Settings","Station location typed in");sm.textContent="Location saved."}).catch(function(){sm.textContent="Could not save."});return}
 if(t.id==="savecat"){FDB.collection("settings").doc("catalog").set({refill:pl(val("cr")),gallon:pl(val("cg")),bottled:pl(val("cb")),minCases:+val("cm")||0,maxKm:+val("cx")||15},{merge:true}).then(function(){alog("Settings","Prices and rules updated");document.getElementById("smsg").textContent="Saved. Customers see the new prices now."}).catch(function(){document.getElementById("smsg").textContent="Could not save."});return}
 if(t.dataset.tab){tab=t.dataset.tab;render();return}
 if(t.dataset.void){toggleVoid(+t.dataset.void);return}

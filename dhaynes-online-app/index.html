@@ -23,8 +23,31 @@ button.g{background:var(--card);color:var(--blue);border:1.5px solid var(--line)
 .m{color:var(--mute);font-size:13px}.ok{color:var(--green);font-weight:700}.bad{color:var(--red)}.t{display:flex;justify-content:space-between;padding:2px 0}.t.big{font-size:20px;font-weight:700;border-top:2px dashed var(--line);margin-top:6px;padding-top:8px}
 .bar{height:6px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
 a{color:var(--blue)}
-</style></head><body>
-<header class="hero"><h1>Dhayne's</h1><div>Water Refilling Station</div></header>
+</style><style id="v2">
+#menu{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:22px;line-height:1;padding:0;margin:0;position:relative;cursor:pointer;flex:0 0 auto;box-shadow:none;width:44px}
+#menu .bd{position:absolute;top:-6px;right:-6px;background:#ff4d6d;color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 6px;line-height:1.4}
+#menu .bd:empty{display:none}
+#ov{position:fixed;inset:0;background:rgba(5,20,50,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+body.open #ov{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:300px;max-width:86vw;background:var(--card);color:var(--ink);z-index:50;transform:translateX(-106%);transition:transform .25s ease;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 24px);box-shadow:none;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+body.open #drawer{transform:none;visibility:visible;box-shadow:10px 0 36px rgba(0,0,0,.28);transition:transform .25s ease}
+.dm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:12px 14px;border-radius:14px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;margin:2px 0;box-shadow:none}
+.dm[aria-selected=true]{background:var(--blue);color:#fff}
+.dm .ic{width:26px;text-align:center;font-size:19px}.dm .lb{flex:1}
+.dm .cnt{font-size:12px;background:#ff4d6d;color:#fff;border-radius:99px;padding:1px 9px}
+.dm .lk{font-size:13px;opacity:.7}
+.dh{font-size:11px;letter-spacing:.09em;color:var(--mute);padding:16px 14px 4px;font-weight:700}
+.df{margin-top:18px;padding:14px;border-top:1px solid var(--line)}
+.pt{margin:8px 2px 2px;font:600 24px ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)!important}
+.panel,.p{border:1px solid var(--line);border-radius:20px}
+input,select,textarea{font-size:16px}
+body.lock{overflow:hidden}
+@media (min-width:900px){body.adm{padding-left:300px}body.adm #drawer{transform:none;box-shadow:none;border-right:1px solid var(--line)}body.adm #menu,body.adm #ov,body.adm #mclose{display:none!important}}
+</style>
+<style>.hero{position:relative}#menu{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px)}body:not(.in) #menu{display:none}main{margin-top:-14px}</style></head><body>
+<header class="hero"><button id="menu" aria-label="Open menu">☰<span class="bd" id="mbd"></span></button><h1>Dhayne's</h1><div>Water Refilling Station</div></header>
+<div id="ov"></div><aside id="drawer" aria-label="Menu"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px 6px"><b style="font:600 20px ui-rounded,system-ui,sans-serif">Menu</b><button id="mclose" aria-label="Close menu" style="width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;margin:0;background:none;border:0;color:var(--mute);box-shadow:none">✕</button></div><div id="dmenu"></div></aside>
 <main><div id="app"><div class="p">Loading...</div></div></main>
 <script src="config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -76,13 +99,16 @@ function mineHTML(){if(!mine.length)return P('<h2>My orders</h2><div class="m">N
 return P('<div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(o.orderNo)+'</b><span class="tag">'+esc(o.status)+'</span></div><div class="m">'+TN[o.type]+' · '+esc(o.schedDate)+' '+esc(o.slot)+'</div><div>'+(o.items||[]).map(function(x){return x.q+" × "+esc(x.n)}).join(", ")+'</div><div class="m">Subtotal '+peso(o.subtotal)+' · Delivery '+peso(o.fee)+'</div><div><b>Total '+peso(o.total)+'</b> · '+(o.paid?'<span class="ok">Paid '+esc(o.payDate||"")+'</span>':'Unpaid (COD)')+'</div><div class="bar"><i style="width:'+pc+'%"></i></div>'+fbHTML(o))}).join("")}
 function authHTML(){var t=V==="register"?"Create account":V==="reset"?"Reset password":"Log in";return P('<h2>'+t+'</h2><input id="em" type="email" placeholder="Email" autocomplete="email">'+(V==="reset"?'':'<input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="'+(V==="register"?"new-password":"current-password")+'">')+
 '<button id="au">'+t+'</button><div class="m" style="margin:8px 0">'+MSG+'</div>'+(V!=="login"?'<button class="g" data-v="login">Back to log in</button>':'<button class="g" data-v="register">New here? Create account</button><button class="g" data-v="reset">Forgot password</button>'))}
-function draw(){var a=$("app");if(!ready){a.innerHTML=P('<h2>Ordering is not open yet</h2><div class="m">Please check back soon.</div>');return}if(!U){a.innerHTML=authHTML();return}
+function drawMenu(){var act=mine.filter(function(o){return o.status!=="Completed"&&o.status!=="Cancelled"}).length,mb=$("mbd");if(mb)mb.textContent=act||"";var m=$("dmenu");if(!m)return;m.innerHTML=[["order","🛒","Order water"],["mine","📋","My orders"],["acct","⭐","Account and rewards"]].map(function(x){return '<button class="dm" data-t="'+x[0]+'" aria-selected="'+(tab===x[0])+'"><span class="ic">'+x[1]+'</span><span class="lb">'+x[2]+'</span>'+(x[0]==="mine"&&act?'<span class="cnt">'+act+'</span>':'')+'</button>'}).join("")+(U?'<div class="df"><div class="m">'+esc(U.email)+'</div><button class="g" id="lo">Log out</button></div>':'')}
+function draw(){var a=$("app");document.body.classList.toggle("in",!!(U&&ready));if(!ready){a.innerHTML=P('<h2>Ordering is not open yet</h2><div class="m">Please check back soon.</div>');return}if(!U){a.innerHTML=authHTML();return}
 var b=U.emailVerified?"":P('<h2>Verify your email</h2><div class="m">We sent a link to '+esc(U.email)+'. Open it, then tap below. Check your spam folder too.</div><button id="vf">I verified my email</button><button class="g" id="rs">Resend email</button>');
-a.innerHTML=b+(tab==="order"?orderHTML():tab==="mine"?mineHTML():loyHTML()+P('<h2>Account</h2><div>'+esc(U.email)+'</div><div class="m">'+(U.emailVerified?"Email verified":"Email not verified")+'</div><button class="g" id="lo">Log out</button>'))+
-'<div class="nav">'+[["order","Order"],["mine","My orders"],["acct","Account"]].map(function(x){return '<button data-t="'+x[0]+'" class="'+(tab===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'}
+a.innerHTML=b+(tab==="order"?orderHTML():tab==="mine"?mineHTML():loyHTML()+P('<h2>Account</h2><div>'+esc(U.email)+'</div><div class="m">'+(U.emailVerified?"Email verified":"Email not verified")+'</div><button class="g" id="lo">Log out</button>'));drawMenu()}
 function err(e){var c=(e&&e.code)||"";return /invalid|wrong|user-not/.test(c)?"Wrong email or password.":/already/.test(c)?"This email is already registered. Try logging in.":/weak/.test(c)?"Password must be at least 6 characters.":/too-many/.test(c)?"Too many tries. Please wait a few minutes.":/network/.test(c)?"No internet connection.":"Something went wrong. Please try again."}
 document.addEventListener("input",function(e){var i=e.target.id,v=e.target.value;if(/^q\d+$/.test(i)){FM.q[type+i.slice(1)]=v;$("sm").innerHTML=sumHTML()}else if(["cn","cp","ad","lm","sp","dt","sl"].indexOf(i)>=0)FM[i]=v;else if(i==="gate"||i==="call")FM[i]=e.target.checked;else if(i==="rw"){FM.rw=v;$("sm").innerHTML=sumHTML()}});
-document.addEventListener("click",function(e){var t=e.target,d=t.dataset||{},i=t.id;
+document.addEventListener("click",function(e){var t=e.target;var dmb=t.closest&&t.closest(".dm");if(dmb){t=dmb;document.body.classList.remove("open")}
+if(t.closest&&t.closest("#menu")){document.body.classList.add("open");return}
+if(t.id==="ov"||t.id==="mclose"){document.body.classList.remove("open");return}
+var d=t.dataset||{},i=t.id;
 if(d.ra){reorder(d.ra);return}
 if(d.fb){FBO=d.fb;draw();return}
 if(d.fbs){var oo=mine.filter(function(x){return x.id===d.fbs})[0];if(!oo)return;t.disabled=true;db.collection("feedback").add({uid:U.uid,orderId:oo.id,orderNo:oo.orderNo,stars:+$("fs").value,kind:$("fk").value,comment:$("fc").value.trim().slice(0,300),ts:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){C.fb=C.fb||{};C.fb[oo.id]=1;saveC();FBO=null;alog("Feedback",oo.orderNo);draw()}).catch(function(){t.disabled=false});return}
@@ -94,7 +120,7 @@ if(i==="au"){var em=$("em").value.trim(),pw=$("pw")?$("pw").value:"";if(!em)retu
 if(V==="reset")au.sendPasswordResetEmail(em).then(function(){MSG="Reset link sent. Check your email.";draw()}).catch(function(x){MSG=err(x);draw()});
 else if(V==="register")au.createUserWithEmailAndPassword(em,pw).then(function(c){c.user.sendEmailVerification();alog("Register","New customer account")}).catch(function(x){MSG=err(x);draw()});
 else au.signInWithEmailAndPassword(em,pw).then(function(){alog("Login","Customer login")}).catch(function(x){MSG=err(x);draw()});return}
-if(i==="lo"){au.signOut();return}if(i==="rs"){U.sendEmailVerification().then(function(){t.textContent="Sent! Check your email"}).catch(function(){t.textContent="Try again later"});return}
+if(i==="lo"){document.body.classList.remove("open");au.signOut();return}if(i==="rs"){U.sendEmailVerification().then(function(){t.textContent="Sent! Check your email"}).catch(function(){t.textContent="Try again later"});return}
 if(i==="vf"){U.reload().then(function(){return U.getIdToken(true)}).then(function(){U=au.currentUser;draw()});return}
 if(i==="gp"){var gs=$("gs");gs.textContent="Finding your location...";if(!navigator.geolocation){gs.textContent="Location is not available on this phone.";return}
 navigator.geolocation.getCurrentPosition(function(p){FM.lat=p.coords.latitude;FM.lng=p.coords.longitude;gs.textContent="Location saved.";$("sm").innerHTML=sumHTML()},function(){gs.textContent="Could not get your location. Allow location access and try again."},{enableHighAccuracy:true,timeout:15000});return}
@@ -115,7 +141,7 @@ db.collection("orders").add(od)
 function start(){if(!F||!window.firebase||String(F.apiKey||"").indexOf("PASTE")===0){draw();return}
 try{firebase.initializeApp(F);db=firebase.firestore();au=firebase.auth();ready=true;
 db.collection("settings").doc("catalog").onSnapshot(function(d){cat=d.exists?d.data():null;if(U&&tab==="order")draw()},function(){});
-au.onAuthStateChanged(function(u){U=u;if(unsub){unsub();unsub=null}if(unsub2){unsub2();unsub2=null}mine=[];LOY={points:0,earned:0,redeemed:0};if(u){unsub2=db.collection("loyalty").doc(u.uid).onSnapshot(function(d){LOY=d.exists?d.data():{points:0,earned:0,redeemed:0};if(tab==="acct")draw()},function(){});unsub=db.collection("orders").where("uid","==",u.uid).onSnapshot(function(s){mine=s.docs.map(function(d){var o=d.data();o.id=d.id;return o}).sort(function(a,b){return((b.createdAt&&b.createdAt.seconds)||9e9)-((a.createdAt&&a.createdAt.seconds)||9e9)});if(tab==="mine")draw()},function(){})}draw()})}
+au.onAuthStateChanged(function(u){U=u;if(unsub){unsub();unsub=null}if(unsub2){unsub2();unsub2=null}mine=[];LOY={points:0,earned:0,redeemed:0};if(u){unsub2=db.collection("loyalty").doc(u.uid).onSnapshot(function(d){LOY=d.exists?d.data():{points:0,earned:0,redeemed:0};if(tab==="acct")draw()},function(){});unsub=db.collection("orders").where("uid","==",u.uid).onSnapshot(function(s){mine=s.docs.map(function(d){var o=d.data();o.id=d.id;return o}).sort(function(a,b){return((b.createdAt&&b.createdAt.seconds)||9e9)-((a.createdAt&&a.createdAt.seconds)||9e9)});drawMenu();if(tab==="mine")draw()},function(){})}draw()})}
 catch(e){$("app").innerHTML=P("Could not start. Please reload.")}}
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
 start();
