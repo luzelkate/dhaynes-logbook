@@ -74,10 +74,29 @@ main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)!important}
 input,select,textarea{font-size:16px}
 body.lock{overflow:hidden}
 @media (min-width:900px){body.adm{padding-left:300px}body.adm #drawer{transform:none;visibility:visible;box-shadow:none;border-right:1px solid var(--line)}body.adm #menu,body.adm #ov,body.adm #mclose{display:none!important}}
-#date{width:124px!important;font-size:14px!important;padding:7px 10px!important}
+#date{width:134px!important;font-size:13px!important;padding:7px 8px!important}.brand{gap:6px!important}.brand svg{width:28px!important;height:28px!important}.hero h1{font-size:24px!important}
 .hero .in{gap:10px!important}
 </style>
-</head>
+<style id="v3">
+.hero .in{max-width:none!important;padding-left:18px;padding-right:18px}
+main{max-width:1240px!important;padding-left:20px!important;padding-right:20px!important}
+#view{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px;align-items:start}
+#view>*{margin:0!important}
+#view>.pt,#view>.og,#view>.sect,#view>details{grid-column:1/-1}
+.pt{padding:4px 2px}
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px;align-items:start}
+.og .panel{margin:0!important}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.qa button{margin:0;padding:11px 8px;width:100%}
+button.ok{background:var(--green);color:#fff;border:0;font-weight:700}
+.sect{font-weight:700;color:var(--mute);padding:6px 4px 0}
+#cfbox{display:none;position:fixed;inset:0;background:rgba(5,20,50,.6);z-index:80;align-items:center;justify-content:center;padding:20px}
+#cfbox.show{display:flex}
+.cfc{background:var(--card);border-radius:20px;padding:22px;max-width:400px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 100px);pointer-events:none;background:#0d2247;color:#fff;border-radius:14px;padding:10px 14px;display:none;gap:14px;align-items:center;z-index:70;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#toast.show{display:flex}
+#toast button{pointer-events:auto;background:#fff;color:#0d2247;border:0;border-radius:10px;padding:6px 14px;margin:0;font-weight:700}
+@media (min-width:900px){.hero .in{padding-left:28px;padding-right:28px}}
+</style></head>
 <body class="adm">
 <header class="hero"><div class="in"><button id="menu" aria-label="Open menu">☰<span class="bd" id="mbd"></span></button><div class="brand" style="flex:1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="#fff"/><path d="M11 20a5 5 0 0 0 5 5" stroke="#35c4e6" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><h1>Dhayne's</h1><div class="sub">Admin</div></div></div><input type="date" id="date" aria-label="Date"></div>
 <svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11C50 0 100 22 160 11S280 0 340 11 400 14 400 11V22H0Z"/></svg></header>
@@ -103,12 +122,12 @@ function aWhen(t){return t&&t.toDate?t.toDate().toLocaleString("en-PH",{month:"s
 function alog(a,d){if(FDB&&AU)FDB.collection("audit").add({ts:firebase.firestore.FieldValue.serverTimestamp(),uid:AU.uid,email:AU.email||"",role:"admin",action:a,desc:d}).catch(function(){})}
 function isPend(o){return o.status==="Pending"||o.status==="Pending Pickup"}
 function beep(){try{var c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop()},400);if(navigator.vibrate)navigator.vibrate(300)}catch(e){}}
-function refresh(){var a=document.activeElement;var mb=document.getElementById("mbd");if(mb)mb.textContent=NEW||"";var tb1=document.getElementById("tabs");if(tb1)tb1.innerHTML=menuHTML();document.title=(NEW?"("+NEW+") ":"")+"Dhayne's Admin";if(tab!=="orders"&&tab!=="audit")return;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;render()}
+function refresh(){var a=document.activeElement;var mb=document.getElementById("mbd");if(mb)mb.textContent=NEW||"";var tb1=document.getElementById("tabs");if(tb1)tb1.innerHTML=menuHTML();document.title=(NEW?"("+NEW+") ":"")+"Dhayne's Admin";if(["orders","audit","riders","feedback","analytics","reports"].indexOf(tab)<0)return;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;render()}
 function fbInit(){var cf=window.FB;if(!cf||!window.firebase||String(cf.apiKey||"").indexOf("PASTE")===0)return;
 try{firebase.initializeApp(cf);FDB=firebase.firestore();try{FDB.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
 firebase.auth().onAuthStateChanged(function(u){AU=u;UN.forEach(function(f){f()});UN=[];OR=[];AUD=[];NEW=0;gotFirst=false;if(u){listen();listen2()}render()})}catch(e){AM="Could not start online mode."}}
 function listen(){var bad=function(){AM="This account is not the admin, or the rules are not set up.";firebase.auth().signOut()};
-UN.push(FDB.collection("orders").orderBy("createdAt","desc").limit(100).onSnapshot(function(s){if(gotFirst&&s.docChanges().some(function(c){return c.type==="added"&&!c.doc.metadata.hasPendingWrites}))beep();gotFirst=true;OR=s.docs.map(function(d){var o=d.data();o.id=d.id;return o});NEW=OR.filter(isPend).length;refresh()},bad));
+UN.push(FDB.collection("orders").orderBy("createdAt","desc").limit(100).onSnapshot(function(s){if(gotFirst&&s.docChanges().some(function(c){return c.type==="added"&&!c.doc.metadata.hasPendingWrites}))beep();gotFirst=true;OR=s.docs.map(function(d){var o=d.data();o.id=d.id;return o});NEW=OR.filter(isPend).length;syncLog();refresh()},bad));
 UN.push(FDB.collection("settings").doc("catalog").onSnapshot(function(d){CAT=d.exists?d.data():null;refresh()},function(){}));
 UN.push(FDB.collection("audit").orderBy("ts","desc").limit(100).onSnapshot(function(s){AUD=s.docs.map(function(d){return d.data()});refresh()},function(){}))}
 var PIN_OK=0,ASK=false,PROT=["gastos","sahod","reports","analytics","audit"],RP="daily",RIDERS=[],FBK=[],SOS=[],SOSN=0,CATS=["Gasoline","Electricity","Water Bill","Maintenance","Supplies","Filters","Others"],INV=["Filled gallons","Empty gallons","New gallons","Damaged gallons","350ml stocks","500ml stocks","1L stocks","Caps","Seals","Filters","Cleaning supplies"];
@@ -119,7 +138,7 @@ function fmtD(x){return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0
 function rng(){var d=day(),dt=new Date(d+"T00:00:00"),a=d,b=d;if(RP==="weekly"){var s=new Date(dt);s.setDate(dt.getDate()-((dt.getDay()+6)%7));var e=new Date(s);e.setDate(s.getDate()+6);a=fmtD(s);b=fmtD(e)}else if(RP==="monthly"){a=d.slice(0,8)+"01";b=fmtD(new Date(dt.getFullYear(),dt.getMonth()+1,0))}return[a,b]}
 function stockHTML(){S.inventory=S.inventory||{};return '<div class="panel"><b>Inventory</b><div class="note" style="margin:4px 0 8px">Type the count, then tap anywhere else. Every change is logged.</div>'+INV.map(function(n,i){return '<div class="item"><div class="n">'+n+'</div><input type="number" inputmode="numeric" min="0" data-inv="'+i+'" value="'+(S.inventory[n]!=null?S.inventory[n]:"")+'" style="width:96px;margin:0"></div>'}).join("")+'</div>'}
 function reportsHTML(){var r=rng(),E=S.entries.filter(function(e){return !e.void&&e.date>=r[0]&&e.date<=r[1]}),sl=E.filter(function(e){return e.type==="deliver"||e.type==="refill"}),q=0,sa=0,un=0,ex=0,cats={},sm=0,ds={},au=0;
-sl.forEach(function(e){q+=e.qty;var v=e.qty*pr(e);sa+=v;if(!e.paid)un+=v});
+sl.forEach(function(e){q+=(e.adj?0:e.qty);var v=e.qty*pr(e);sa+=v;if(!e.paid)un+=v});
 E.forEach(function(e){if(e.type==="gastos"){ex+=e.amt;var c=e.cat||"Others";cats[c]=(cats[c]||0)+e.amt}if(e.type==="sahod")sm+=e.amt;if(e.type==="deliver")ds[e.date]=1});
 Object.keys(ds).forEach(function(d){au+=ap(d).amt});var sal=sm+au,on=OR.filter(function(o){return o.status!=="Cancelled"&&o.schedDate>=r[0]&&o.schedDate<=r[1]}),oc=on.filter(function(o){return o.status==="Completed"}).length;
 var R=function(a,b,c){return '<tr><td>'+a+'</td><td class="'+(c||"")+'">'+b+'</td></tr>'},pf=sa-ex-sal;
@@ -147,8 +166,44 @@ function riderSel(o){var closed=o.status==="Completed"||o.status==="Cancelled",h
 function listen2(){UN.push(FDB.collection("riders").onSnapshot(function(s){RIDERS=s.docs.map(function(d){return d.data()});refresh()},function(){}));
 UN.push(FDB.collection("feedback").orderBy("ts","desc").limit(100).onSnapshot(function(s){FBK=s.docs.map(function(d){return d.data()});refresh()},function(){}));
 UN.push(FDB.collection("sos").where("resolved","==",false).onSnapshot(function(s){var n=s.docs.length;if(n>SOSN){beep();setTimeout(beep,700);setTimeout(beep,1400)}SOSN=n;SOS=s.docs.map(function(d){var o=d.data();o.id=d.id;return o});showSos()},function(){}))}
-function setStatus(o,st){var up={status:st},ea=0,rp=(o.redeem&&o.redeem.pts)||0;if(st==="Completed"&&!o.pointsDone&&o.uid){ea=Math.floor((o.subtotal||0)/((CAT&&CAT.ptsPer)||5));up.pointsDone=true}
-FDB.collection("orders").doc(o.id).update(up).then(function(){alog("Order status",o.orderNo+": "+o.status+" -> "+st);if(up.pointsDone){var inc=firebase.firestore.FieldValue.increment;FDB.collection("loyalty").doc(o.uid).set({name:o.cname,points:inc(ea-rp),earned:inc(ea),redeemed:inc(rp)},{merge:true}).then(function(){alog("Loyalty",o.orderNo+": +"+ea+" pts"+(rp?", -"+rp+" redeemed":""))})}if(st==="Completed")toLog(o)}).catch(function(){AM="Could not update. Check your internet."})}
+var CFN=null,UNDO=null;
+function ask(title,body,okLabel,fn){CFN=fn;var b=document.getElementById("cfbox");b.innerHTML='<div class="cfc"><b style="font-size:18px">'+esc(title)+'</b><div class="note" style="margin:8px 0 16px;font-size:14px">'+body+'</div><div class="row"><button id="cfno">Cancel</button><button class="pri" id="cfok">'+esc(okLabel)+'</button></div></div>';b.className="show"}
+function askClose(){var b=document.getElementById("cfbox");b.className="";b.innerHTML="";CFN=null}
+function toast(msg,undoFn){var t=document.getElementById("toast");UNDO=undoFn||null;t.innerHTML='<span>'+esc(msg)+'</span>'+(undoFn?'<button id="undo">Undo</button>':'');t.className="show";clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.className="";UNDO=null},10000)}
+function findO(id){return OR.filter(function(x){return x.id===id})[0]}
+function ptsOf(o){return Math.floor((o.subtotal||0)/((CAT&&CAT.ptsPer)||5))}
+function loyAdj(o,ea,sg){var rp=(o.redeem&&o.redeem.pts)||0,inc=firebase.firestore.FieldValue.increment;FDB.collection("loyalty").doc(o.uid).set({name:o.cname,points:inc(sg*(ea-rp)),earned:inc(sg*ea),redeemed:inc(sg*rp)},{merge:true}).then(function(){alog("Loyalty",o.orderNo+": "+(sg>0?"+":"-")+ea+" pts")})}
+function upd(o,patch,msg){var prev={},up=Object.assign({},patch),done=patch.status==="Completed"||patch.status==="Delivered",ea=0;
+Object.keys(patch).forEach(function(k){prev[k]=o[k]===undefined?null:o[k]});
+if(done&&!o.deliveredDate){up.deliveredDate=today();prev.deliveredDate=null}
+if(patch.status==="Completed"&&!o.pointsDone&&o.uid){ea=ptsOf(o);up.pointsDone=true;prev.pointsDone=false}
+return FDB.collection("orders").doc(o.id).update(up).then(function(){alog("Order",o.orderNo+": "+msg);if(ea)loyAdj(o,ea,1);toast(o.orderNo+": "+msg,function(){FDB.collection("orders").doc(o.id).update(prev).then(function(){if(ea)loyAdj(o,ea,-1);alog("Order",o.orderNo+": undo ("+msg+")");toast("Undone")})})}).catch(function(){toast("Could not update. Check your internet.")})}
+function reopen(o){var fl=FLOW[o.type]||FLOW.gallon,pv=fl[fl.indexOf("Delivered")-1],ea=o.pointsDone?ptsOf(o):0,old={status:o.status,pointsDone:!!o.pointsDone,deliveredDate:o.deliveredDate||null};
+FDB.collection("orders").doc(o.id).update({status:pv,pointsDone:false,deliveredDate:null}).then(function(){if(ea)loyAdj(o,ea,-1);alog("Order",o.orderNo+": reopened");toast(o.orderNo+" reopened",function(){FDB.collection("orders").doc(o.id).update(old).then(function(){if(ea)loyAdj(o,ea,1);toast("Reopen undone")})})}).catch(function(){toast("Could not update. Check your internet.")})}
+function qa(code){var p=code.split("|"),a=p[0],o=findO(p[1]);if(!o)return;var td=today(),who="Order <b>"+esc(o.orderNo)+"</b> ("+esc(o.cname)+", "+peso(o.total)+")";
+if(a==="next"){var fl=FLOW[o.type]||FLOW.gallon,nx=fl[fl.indexOf(o.status)+1];if(nx)upd(o,{status:nx},"now "+nx)}
+else if(a==="dp")ask("Delivered and paid?",who+" will be marked delivered, paid and completed, and added to your logbook.","Yes, delivered and paid",function(){upd(o,{status:"Completed",paid:true,payDate:td},"delivered and paid")});
+else if(a==="du")ask("Delivered, not paid yet?",who+" will be marked delivered. It goes to your logbook as unpaid until you mark it paid.","Yes, delivered",function(){upd(o,{status:"Delivered"},"delivered, unpaid")});
+else if(a==="complete")upd(o,{status:"Completed"},"completed");
+else if(a==="paid")ask("Mark as paid?",who+" was paid in cash.","Yes, paid",function(){upd(o,{paid:true,payDate:td},"marked paid "+peso(o.total))});
+else if(a==="unpaid")ask("Undo payment?",who+" will go back to unpaid.","Yes, undo payment",function(){upd(o,{paid:false,payDate:null},"payment undone")});
+else if(a==="cancel")ask("Cancel this order?",who+" will be cancelled and removed from your logbook.","Yes, cancel it",function(){upd(o,{status:"Cancelled"},"cancelled")});
+else if(a==="reopen")ask("Reopen this order?",who+" goes back to Out for Delivery. It is removed from your logbook and any loyalty points for it are taken back.","Yes, reopen",function(){reopen(o)})}
+function qaHTML(o){var fl=FLOW[o.type]||FLOW.gallon,nx=fl[fl.indexOf(o.status)+1],id=o.id,h="",inlog=S.entries.some(function(e){return e.orderId===id&&!e.void});
+if(o.status==="Cancelled")return '<div class="note" style="margin-top:8px">Cancelled</div>';
+if(o.status==="Completed")h+='<button data-qa="reopen|'+id+'">Reopen order</button>'+(o.paid?'':'<button class="ok" data-qa="paid|'+id+'">Mark paid</button>');
+else if(o.status==="Delivered")h+=(o.paid?'<button class="pri" data-qa="complete|'+id+'">Complete order</button>':'<button class="ok" data-qa="dp|'+id+'">Paid &amp; complete</button>')+'<button data-qa="reopen|'+id+'">Not delivered yet</button>';
+else h+='<button class="pri" data-qa="next|'+id+'">'+esc(nx)+'</button><button class="ok" data-qa="dp|'+id+'">Delivered &amp; paid</button><button data-qa="du|'+id+'">Delivered, collect later</button>'+(o.paid?'<button data-qa="unpaid|'+id+'">Undo paid</button>':'<button data-qa="paid|'+id+'">Mark paid</button>');
+if(o.status!=="Completed")h+='<button data-qa="cancel|'+id+'">Cancel order</button>';
+return '<div class="qa">'+h+'</div>'+(inlog?'<div class="note" style="margin-top:6px">In your logbook ✓</div>':'')}
+function syncLog(){var ch=false,d0=document.getElementById("date");
+OR.forEach(function(o){var es=S.entries.filter(function(e){return e.orderId===o.id}),done=o.status==="Delivered"||o.status==="Completed";
+if(done){if(!es.length){var dt=o.deliveredDate||today(),pd=o.paid?(o.payDate||dt):null,mk=function(n,q,sz2,p,adj){S.entries.push({id:Date.now()+Math.random(),date:dt,type:"deliver",ts:Date.now(),void:false,name:n,qty:q,size:sz2,price:p,paid:!!o.paid,paidDate:pd,orderId:o.id,adj:adj||false,syncPaid:!!o.paid})};
+(o.items||[]).forEach(function(i){mk(o.cname,i.q,i.n,i.p)});if(o.fee>0)mk(o.cname,1,"Delivery fee",o.fee,true);if(o.redeem&&o.redeem.discount>0)mk(o.cname,1,"Reward discount",-o.redeem.discount,true);
+log("Auto","Order "+o.orderNo+" added to logbook");ch=true;if(!o.deliveredDate&&FDB)FDB.collection("orders").doc(o.id).update({deliveredDate:dt}).catch(function(){})}
+else es.forEach(function(e){if(e.void&&e.autoVoid){e.void=false;e.autoVoid=false;ch=true}var np=!!o.paid;if(e.syncPaid!==np){e.syncPaid=np;e.paid=np;e.paidDate=np?(o.payDate||today()):null;ch=true}})}
+else if(es.some(function(e){return !e.void})){es.forEach(function(e){if(!e.void){e.void=true;e.autoVoid=true}});log("Auto","Order "+o.orderNo+" removed from logbook ("+o.status+")");ch=true}});
+if(ch){save();render()}}
 var MAPON=false,PICK=null,AMAP=null;
 function parseLL(t){t=String(t);return t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||t.match(/[?&](?:q|ll|query|destination)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/)||t.match(/(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)/)}
 function loadLF(cb){if(window.L)return cb();var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(l);var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=cb;document.head.appendChild(sc)}
@@ -165,7 +220,7 @@ return '<div class="panel" style="'+(isPend(o)?"border:2px solid var(--blue)":""
 '<div style="margin-top:6px"><b>'+esc(o.cname)+'</b> · <a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a></div><div>'+esc(o.address)+' <span class="note">('+esc(o.landmark)+')</span></div>'+(o.lat!=null?'<a href="https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lng+'" target="_blank" rel="noopener">Open in Google Maps</a> <span class="note">· '+((o.distanceM||0)/1000).toFixed(1)+' km</span>':'')+
 riderSel(o)+'<div style="margin-top:6px">'+(o.items||[]).map(function(x){return x.q+" × "+esc(x.n)+" @ ₱"+x.p}).join("<br>")+'</div>'+(n?'<div class="note">Notes: '+esc(n)+'</div>':'')+
 '<div style="margin-top:6px"><b>Total '+peso(o.total)+'</b> <span class="note">(items '+peso(o.subtotal)+' + delivery '+peso(o.fee)+')</span></div><div class="'+(o.paid?"pos":"neg")+'">COD · '+(o.paid?"Paid "+esc(o.payDate||""):"Unpaid, due "+peso(o.total))+'</div>'+
-'<div class="row" style="margin-top:10px">'+(closed?'':'<button class="pri" data-os="'+o.id+'|'+esc(nx)+'">'+esc(nx)+'</button>')+(closed&&o.status==="Cancelled"?'':'<button data-op="'+o.id+'">'+(o.paid?"Undo paid":"Mark paid")+'</button>')+(closed?'':'<button data-os="'+o.id+'|Cancelled">Cancel</button>')+'</div></div>'}
+qaHTML(o)+'</div>'}
 function ordersHTML(){var cf=window.FB;if(!cf||!window.firebase||String(cf.apiKey||"").indexOf("PASTE")===0)return '<div class="panel"><b>Online orders are not set up yet</b><div class="note">Paste your Firebase details into config.js to turn this on. The logbook tabs work without it.</div></div>';
 if(!AU)return '<div class="panel"><b>Admin login</b><div class="row" style="margin-top:8px"><input id="ae" type="email" placeholder="Admin email"></div><div class="row"><input id="ap" type="password" placeholder="Password"></div><button class="pri" id="alogin" style="width:100%">Log in</button><div class="note" style="margin-top:8px">'+esc(AM)+'</div></div>';
 var c=CAT||{},act=OR.filter(function(o){return o.status!=="Completed"&&o.status!=="Cancelled"}).sort(function(a,b){return(a.schedDate+a.slot)<(b.schedDate+b.slot)?-1:1}),dn=OR.filter(function(o){return o.status==="Completed"||o.status==="Cancelled"}).slice(0,20);
@@ -173,10 +228,8 @@ return '<div class="panel" style="display:flex;justify-content:space-between;ali
 (unlocked()?'<details class="panel"><summary><b>Shop settings (prices, location)</b></summary><div class="note" style="margin:8px 0">Station location: '+(c.lat!=null?c.lat.toFixed(5)+", "+c.lng.toFixed(5):"NOT SET (customers cannot order until you set it)")+'</div><button id="setloc" style="width:100%;margin-bottom:8px">Set station location to where I am now</button><div class="note">Or paste coordinates or a full Google Maps link</div><div class="row"><input id="cll" placeholder="14.59951, 120.98422"><button id="setll" class="pri" style="flex:0 0 auto">Save</button></div><button id="pickmap" style="width:100%;margin-bottom:8px">'+(MAPON?"Hide map":"Pick on map")+'</button>'+(MAPON?'<div class="row"><input id="mq" placeholder="Search a place (e.g. Tondo Manila)"><button id="mgo" style="flex:0 0 auto">Search</button></div><div id="amap" style="height:280px;border-radius:12px;margin-bottom:8px"></div><div class="note" id="pickt" style="margin-bottom:8px">Tap the exact spot of your station on the map.</div><button class="pri" id="usepick" style="width:100%;margin-bottom:10px">Use this spot as my station</button>':'')+''+
 '<div class="note">Refill prices per container (name=price, separated by commas)</div><input id="cr" value="'+esc(c.refill?fmtL(c.refill):S.settings.sizes.map(function(x){return x.n+"="+x.p}).join(", "))+'"><div class="note">New gallons (name=price)</div><input id="cg" value="'+esc(fmtL(c.gallon))+'" placeholder="Slim gallon=200, Round gallon=250"><div class="note">Bottled water per case (name=price)</div><input id="cb" value="'+esc(fmtL(c.bottled))+'" placeholder="350ml=150, 500ml=180, 1L=220">'+
 '<div class="note">Minimum bottled cases</div><input id="cm" type="number" value="'+(c.minCases||"")+'"><div class="note">Delivery radius (km)</div><input id="cx" type="number" value="'+(c.maxKm||15)+'"><button class="pri" id="savecat" style="width:100%">Save settings</button><div class="note" id="smsg" style="margin-top:6px"></div></details>':'<div class="panel"><button id="unlockset" style="width:100%">Unlock shop settings (PIN)</button></div>')+
-(act.length?act.map(ocard).join(""):'<div class="panel"><div class="empty">No active orders.</div></div>')+(dn.length?'<div class="note" style="margin:14px 4px 0">Recently finished</div>'+dn.map(ocard).join(""):'')}
+(act.length?'<div class="og">'+act.map(ocard).join("")+'</div>':'<div class="panel"><div class="empty">No active orders.</div></div>')+(dn.length?'<div class="note sect">Recently finished</div><div class="og">'+dn.map(ocard).join("")+'</div>':'')}
 function audHTML(){if(!AU)return '';return '<div class="panel"><b>Online activity</b><div class="note">Orders, payments, logins and settings. These cannot be edited or deleted.</div>'+(AUD.length?AUD.map(function(a){return '<div class="aud"><time>'+aWhen(a.ts)+'</time><b>'+esc(a.action)+'</b> · '+esc(a.role)+' '+esc(a.email)+' · '+esc(a.desc)+'</div>'}).join(""):'<div class="empty">No activity yet.</div>')+'</div>'}
-function toLog(o){if(S.entries.some(function(e){return e.orderId===o.id}))return;var dv=document.getElementById("date").value;document.getElementById("date").value=today();(o.items||[]).forEach(function(i){add("deliver",{name:o.cname,qty:i.q,size:i.n,price:i.p,paid:!!o.paid,paidDate:o.paid?today():null,orderId:o.id})});document.getElementById("date").value=dv;render()}
-function setPaid(o){var np=!o.paid;FDB.collection("orders").doc(o.id).update({paid:np,payDate:np?today():null}).then(function(){alog("Payment",o.orderNo+(np?" marked paid "+peso(o.total):" payment undone"));S.entries.forEach(function(e){if(e.orderId===o.id){e.paid=np;e.paidDate=np?today():null}});save()}).catch(function(){AM="Could not update. Check your internet."})}
 var pend=null,XT="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 function xname(){return "Dhayne-Backup-"+today()+".xlsx"}
 function xesc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -201,7 +254,7 @@ var ents=S.entries.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.d
 var dates=[];ents.forEach(function(e){if(dates.indexOf(e.date)<0)dates.push(e.date)});
 var sm=[[{v:"Dhayne's Water Refilling Station - Backup",s:3}],["Saved on: "+new Date().toLocaleString("en-PH")],["One row per day. Profit = Sales - Expenses - Salary. Voided entries are not counted."],["Keep the last sheet (DATA). It is used to restore your records."],[],H(["Date","Delivered (pcs)","Refilled (pcs)","Sales","Cash collected","Still unpaid","Expenses","Salary","Profit"])],T=[0,0,0,0,0,0,0,0];
 dates.forEach(function(d){var L=function(t){return ents.filter(function(e){return e.date===d&&e.type===t&&!e.void})},dl=L("deliver"),rf=L("refill"),dq=0,rq=0,s=0,un=0,co=0,ex=0,sl=0;
-dl.forEach(function(e){dq+=e.qty});rf.forEach(function(e){rq+=e.qty});dl.concat(rf).forEach(function(e){s+=sa(e);if(!e.paid)un+=sa(e)});
+dl.forEach(function(e){dq+=(e.adj?0:e.qty)});rf.forEach(function(e){rq+=e.qty});dl.concat(rf).forEach(function(e){s+=sa(e);if(!e.paid)un+=sa(e)});
 ents.forEach(function(e){if(isS(e)&&!e.void&&e.paid&&(e.paidDate||e.date)===d)co+=sa(e)});
 L("gastos").forEach(function(e){ex+=e.amt});L("sahod").forEach(function(e){sl+=e.amt});sl+=ap(d).amt;
 var v=[dq,rq,s,co,un,ex,sl,s-ex-sl];v.forEach(function(x,i){T[i]+=x});
@@ -238,7 +291,7 @@ return '<div class="panel"><b>Backup (Excel file)</b><div class="note" style="ma
 '<div class="panel"><b>Restore from backup</b><div class="note" style="margin:4px 0 10px">Use this if you changed phones or your records are gone. Step 1: choose your backup file (.xlsx). Step 2: tap Restore. This replaces what is on this phone now.</div><input type="file" id="bf" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><div id="bkmsg2" class="note" style="margin:8px 0"></div><button id="rs">Restore from backup</button></div>'}
 
 function sizeRow(chk){return '<div class="row"><select id="sz" aria-label="Size">'+S.settings.sizes.map(function(x){return '<option value="'+esc(x.n)+'"'+(x.n==="25L"?" selected":"")+'>'+esc(x.n)+' (₱'+x.p+')</option>'}).join("")+'</select>'+fld("pr","Price ₱","number","sm")+'</div><div class="row"><label style="display:flex;gap:8px;align-items:center;flex:1"><input type="checkbox" id="pd"'+(chk?' checked':'')+' style="width:20px;height:20px"> Already paid</label><button class="pri" id="go">Add</button></div>'}
-function ap(d){var a=S.settings.auto||{min:30,rate:10},q=0;S.entries.forEach(function(e){if(e.type==="deliver"&&!e.void&&e.date===d&&pr(e)>=a.min)q+=e.qty});return{q:q,amt:q*a.rate,rate:a.rate,min:a.min}}
+function ap(d){var a=S.settings.auto||{min:30,rate:10},q=0;S.entries.forEach(function(e){if(e.type==="deliver"&&!e.void&&!e.adj&&e.date===d&&pr(e)>=a.min)q+=e.qty});return{q:q,amt:q*a.rate,rate:a.rate,min:a.min}}
 function autoRow(){var a=ap(day());return '<div class="item"><div class="n">Delivery boy (auto)<small>'+a.q+' pcs at ₱'+a.min+' and up × ₱'+a.rate+' = '+peso(a.amt)+'</small></div><span class="q">'+peso(a.amt)+'</span></div>'}
 function autoP(){var a=S.settings.auto||{min:30,rate:10};return '<div class="panel"><b>Delivery boy pay (automatic)</b><div class="note" style="margin:4px 0 10px">Every delivered piece priced at or above the amount below adds this pay to Salary automatically.</div><div class="row"><div><div class="note">Pay per piece (₱)</div><input id="arate" type="number" inputmode="numeric" value="'+a.rate+'"></div><div><div class="note">For prices from (₱)</div><input id="amin" type="number" inputmode="numeric" value="'+a.min+'"></div></div></div>'}
 function sz(e){return e.size||"25L"}
@@ -249,7 +302,7 @@ function log(action,desc){S.audit.unshift({ts:Date.now(),action:action,desc:desc
 function day(){return document.getElementById("date").value}
 function list(type){return S.entries.filter(function(e){return e.date===day()&&e.type===type})}
 function live(type){return list(type).filter(function(e){return !e.void})}
-function sum(type,f){return live(type).reduce(function(a,e){return a+(f?f(e):e.qty||0)},0)}
+function sum(type,f){return live(type).reduce(function(a,e){return a+(f?f(e):(e.adj?0:(e.qty||0)))},0)}
 function add(type,o){o.id=Date.now()+Math.random();o.date=day();o.type=type;o.ts=Date.now();o.void=false;S.entries.push(o);
 log("Added",(LBL[type]||type)+": "+(o.name?o.name+" ":"")+(o.qty?o.qty+" pc ":"")+(o.size?o.size+" ":"")+(o.price?"@₱"+o.price+" ":"")+(o.amt?peso(o.amt):"")+" ("+o.date+")");save();render()}
 function find(id){return S.entries.filter(function(e){return e.id===id})[0]}
@@ -314,8 +367,10 @@ if(t.id==="pinreset"){S.settings.pin=null;log("Security","PIN reset by admin log
 if(t.dataset.sos){FDB.collection("sos").doc(t.dataset.sos).update({resolved:true}).then(function(){alog("SOS","Resolved")});return}
 if(t.id==="addrider"){var re=val("rm").toLowerCase(),rn=val("rn");if(!re||!rn)return;FDB.collection("riders").doc(re).set({email:re,name:rn}).then(function(){alog("Riders","Added "+re)});return}
 if(t.dataset.dr){FDB.collection("riders").doc(t.dataset.dr).delete().then(function(){alog("Riders","Removed "+t.dataset.dr)});return}
-if(t.dataset.os){var q=t.dataset.os.split("|"),od=OR.filter(function(x){return x.id===q[0]})[0];if(od)setStatus(od,q[1]);return}
-if(t.dataset.op){var o2=OR.filter(function(x){return x.id===t.dataset.op})[0];if(o2)setPaid(o2);return}
+if(t.dataset.qa){qa(t.dataset.qa);return}
+if(t.id==="cfok"){var cf=CFN;askClose();if(cf)cf();return}
+if(t.id==="cfno"||t.id==="cfbox"){askClose();return}
+if(t.id==="undo"){var ud=UNDO;UNDO=null;document.getElementById("toast").className="";if(ud)ud();return}
 if(t.id==="alogin"){AM="";firebase.auth().signInWithEmailAndPassword(val("ae"),document.getElementById("ap").value).then(function(){alog("Login","Admin login")}).catch(function(){AM="Wrong email or password.";render()});return}
 if(t.id==="aout"){firebase.auth().signOut();return}
 if(t.id==="setloc"){if(!navigator.geolocation)return;document.getElementById("smsg").textContent="Finding location...";navigator.geolocation.getCurrentPosition(function(p){FDB.collection("settings").doc("catalog").set({lat:p.coords.latitude,lng:p.coords.longitude},{merge:true}).then(function(){alog("Settings","Station location set");document.getElementById("smsg").textContent="Location saved."})},function(){document.getElementById("smsg").textContent="Could not get location. Allow location access."},{enableHighAccuracy:true,timeout:15000});return}
@@ -334,7 +389,7 @@ if(t.id==="dl")xdl("Saved! ");
 if(t.id==="sh"){var f2=null;try{f2=new File([xbook()],xname(),{type:XT})}catch(e){}
 if(f2&&navigator.canShare&&navigator.share&&navigator.canShare({files:[f2]})){navigator.share({files:[f2],title:"Dhayne's backup"}).then(function(){S.settings.lastBackup=Date.now();save();document.getElementById("bkmsg").textContent="Sent! Backup saved."}).catch(function(){document.getElementById("bkmsg").textContent="Sending was cancelled. Tap Send backup again."})}
 else xdl("Your phone cannot send files from here, so the file was saved instead. ")}
-if(t.id==="rs"){var m2=document.getElementById("bkmsg2");if(!pend){m2.textContent="Please choose your backup file first."}else{var o=pend;o.settings=o.settings||{price:30};if(!o.settings.sizes)o.settings.sizes=[{n:"7L pababa",p:10},{n:"8-10L",p:15},{n:"25L",p:30}];o.cust=o.cust||{};o.audit=o.audit||[];S=o;pend=null;log("Restore","Restored from backup");save();render()}}
+if(t.id==="rs"){var m2=document.getElementById("bkmsg2");if(!pend){m2.textContent="Please choose your backup file first."}else{var o=pend;o.settings=o.settings||{price:30};if(!o.settings.sizes)o.settings.sizes=[{n:"7L pababa",p:10},{n:"8-10L",p:15},{n:"25L",p:30}];o.cust=o.cust||{};o.audit=o.audit||[];S=o;pend=null;log("Restore","Restored from backup");save();render();syncLog()}}
 });
 document.addEventListener("change",function(ev){if(ev.target.dataset&&ev.target.dataset.asg){var od2=OR.filter(function(x){return x.id===ev.target.dataset.asg})[0],rd=RIDERS.filter(function(r){return r.email===ev.target.value})[0];if(od2&&rd)FDB.collection("orders").doc(od2.id).update({rider:rd.email,riderName:rd.name}).then(function(){alog("Rider assigned",od2.orderNo+" to "+rd.email)});return}
 if(ev.target.dataset&&ev.target.dataset.inv!==undefined){var nm2=INV[+ev.target.dataset.inv];S.inventory=S.inventory||{};var old=S.inventory[nm2];S.inventory[nm2]=+ev.target.value||0;log("Stock",nm2+": "+(old==null?"-":old)+" -> "+S.inventory[nm2]);save();return}
@@ -345,5 +400,5 @@ document.addEventListener("input",function(ev){if(ev.target.id==="nm")fillPrice(
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
 load();document.getElementById("date").value=today();render();fbInit();
 </script>
-</body>
+<div id="cfbox"></div><div id="toast"></div></body>
 </html>

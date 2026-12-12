@@ -45,7 +45,12 @@ input,select,textarea{font-size:16px}
 body.lock{overflow:hidden}
 @media (min-width:900px){body.adm{padding-left:300px}body.adm #drawer{transform:none;box-shadow:none;border-right:1px solid var(--line)}body.adm #menu,body.adm #ov,body.adm #mclose{display:none!important}}
 </style>
-<style>.hero{position:relative}#menu{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px)}body:not(.in) #menu{display:none}main{margin-top:-14px}</style></head><body>
+<style>.hero{position:relative}#menu{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px)}body:not(.in) #menu{display:none}main{margin-top:-14px}</style><style id="v3">
+main{position:relative;z-index:1;max-width:1040px!important;padding-left:20px!important;padding-right:20px!important;margin-top:-14px}
+#app{column-width:400px;column-gap:16px}
+#app.solo{column-count:1;column-width:auto;max-width:480px;margin:0 auto}
+#app>.p{break-inside:avoid;display:inline-block;width:100%;margin:0 0 16px}
+</style></head><body>
 <header class="hero"><button id="menu" aria-label="Open menu">☰<span class="bd" id="mbd"></span></button><h1>Dhayne's</h1><div>Water Refilling Station</div></header>
 <div id="ov"></div><aside id="drawer" aria-label="Menu"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px 6px"><b style="font:600 20px ui-rounded,system-ui,sans-serif">Menu</b><button id="mclose" aria-label="Close menu" style="width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;margin:0;background:none;border:0;color:var(--mute);box-shadow:none">✕</button></div><div id="dmenu"></div></aside>
 <main><div id="app"><div class="p">Loading...</div></div></main>
@@ -100,7 +105,8 @@ return P('<div style="display:flex;justify-content:space-between;gap:8px"><b>'+e
 function authHTML(){var t=V==="register"?"Create account":V==="reset"?"Reset password":"Log in";return P('<h2>'+t+'</h2><input id="em" type="email" placeholder="Email" autocomplete="email">'+(V==="reset"?'':'<input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="'+(V==="register"?"new-password":"current-password")+'">')+
 '<button id="au">'+t+'</button><div class="m" style="margin:8px 0">'+MSG+'</div>'+(V!=="login"?'<button class="g" data-v="login">Back to log in</button>':'<button class="g" data-v="register">New here? Create account</button><button class="g" data-v="reset">Forgot password</button>'))}
 function drawMenu(){var act=mine.filter(function(o){return o.status!=="Completed"&&o.status!=="Cancelled"}).length,mb=$("mbd");if(mb)mb.textContent=act||"";var m=$("dmenu");if(!m)return;m.innerHTML=[["order","🛒","Order water"],["mine","📋","My orders"],["acct","⭐","Account and rewards"]].map(function(x){return '<button class="dm" data-t="'+x[0]+'" aria-selected="'+(tab===x[0])+'"><span class="ic">'+x[1]+'</span><span class="lb">'+x[2]+'</span>'+(x[0]==="mine"&&act?'<span class="cnt">'+act+'</span>':'')+'</button>'}).join("")+(U?'<div class="df"><div class="m">'+esc(U.email)+'</div><button class="g" id="lo">Log out</button></div>':'')}
-function draw(){var a=$("app");document.body.classList.toggle("in",!!(U&&ready));if(!ready){a.innerHTML=P('<h2>Ordering is not open yet</h2><div class="m">Please check back soon.</div>');return}if(!U){a.innerHTML=authHTML();return}
+function draw(){draw0();var a=$("app");a.classList.toggle("solo",a.children.length<=1)}
+function draw0(){var a=$("app");document.body.classList.toggle("in",!!(U&&ready));if(!ready){a.innerHTML=P('<h2>Ordering is not open yet</h2><div class="m">Please check back soon.</div>');return}if(!U){a.innerHTML=authHTML();return}
 var b=U.emailVerified?"":P('<h2>Verify your email</h2><div class="m">We sent a link to '+esc(U.email)+'. Open it, then tap below. Check your spam folder too.</div><button id="vf">I verified my email</button><button class="g" id="rs">Resend email</button>');
 a.innerHTML=b+(tab==="order"?orderHTML():tab==="mine"?mineHTML():loyHTML()+P('<h2>Account</h2><div>'+esc(U.email)+'</div><div class="m">'+(U.emailVerified?"Email verified":"Email not verified")+'</div><button class="g" id="lo">Log out</button>'));drawMenu()}
 function err(e){var c=(e&&e.code)||"";return /invalid|wrong|user-not/.test(c)?"Wrong email or password.":/already/.test(c)?"This email is already registered. Try logging in.":/weak/.test(c)?"Password must be at least 6 characters.":/too-many/.test(c)?"Too many tries. Please wait a few minutes.":/network/.test(c)?"No internet connection.":"Something went wrong. Please try again."}

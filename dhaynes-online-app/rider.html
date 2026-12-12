@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 .hero{background:linear-gradient(160deg,var(--deep),#1450b8 60%,var(--blue));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 24px;text-align:center}
 .hero h1{margin:0;font:600 24px ui-rounded,"Trebuchet MS",system-ui,sans-serif}
-main{max-width:560px;margin:-12px auto 0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+main{max-width:820px;margin:-12px auto 0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
 .p{background:var(--card);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 6px 20px rgba(30,111,232,.12)}
 input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 button{font:inherit;border:0;border-radius:12px;padding:12px;width:100%;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),#1450b8);margin-top:6px}
@@ -45,8 +45,8 @@ document.addEventListener("click",function(e){var t=e.target,d=t.dataset||{},i=t
 if(d.v){V=d.v;MSG="";draw();return}
 if(i==="au"){var em=$("em").value.trim(),pw=$("pw").value;if(!em)return;MSG="";(V==="register"?au.createUserWithEmailAndPassword(em,pw):au.signInWithEmailAndPassword(em,pw)).catch(function(x){MSG=err(x);draw()});return}
 if(i==="lo"){au.signOut();return}
-if(d.st){var q=d.st.split("|");db.collection("orders").doc(q[0]).update({status:q[1]}).catch(function(){alert("Could not update. Check your internet.")});return}
-if(i==="sos"){var m=$("sosm");t.disabled=true;m.textContent="Sending...";var send=function(lat,lng){db.collection("sos").add({uid:U.uid,email:U.email,name:R.name,msg:SM.trim().slice(0,200)||"Emergency",lat:lat,lng:lng,resolved:false,ts:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){m.innerHTML='<span class="ok">SOS sent. The owner has been alerted. Call them too if you can.</span>';t.disabled=false}).catch(function(){m.innerHTML='<span class="bad">Could not send. Call the owner now.</span>';t.disabled=false})};
+if(d.st){var q=d.st.split("|");if(!confirm("Mark this order as "+q[1]+"?"))return;db.collection("orders").doc(q[0]).update({status:q[1]}).catch(function(){alert("Could not update. Check your internet.")});return}
+if(i==="sos"){if(!confirm("Send an SOS with your location to the owner?"))return;var m=$("sosm");t.disabled=true;m.textContent="Sending...";var send=function(lat,lng){db.collection("sos").add({uid:U.uid,email:U.email,name:R.name,msg:SM.trim().slice(0,200)||"Emergency",lat:lat,lng:lng,resolved:false,ts:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){m.innerHTML='<span class="ok">SOS sent. The owner has been alerted. Call them too if you can.</span>';t.disabled=false}).catch(function(){m.innerHTML='<span class="bad">Could not send. Call the owner now.</span>';t.disabled=false})};
 if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){send(p.coords.latitude,p.coords.longitude)},function(){send(null,null)},{enableHighAccuracy:true,timeout:8000});else send(null,null)}});
 function start(){if(!F||!window.firebase||String(F.apiKey||"").indexOf("PASTE")===0){draw();return}
 try{firebase.initializeApp(F);db=firebase.firestore();au=firebase.auth();ready=true;
